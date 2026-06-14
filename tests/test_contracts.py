@@ -8,7 +8,7 @@ class ProjectContractTests(unittest.TestCase):
         manifest = json.loads(read_text("manifest.json.in"))
         self.assertEqual(manifest["name"], "nextfiles.cloudsite")
         self.assertEqual(manifest["title"], "NextFiles")
-        self.assertEqual(manifest["version"], "0.0.1")
+        self.assertEqual(manifest["version"], "0.0.2")
         self.assertEqual(manifest["architecture"], "$ENV{ARCH}")
         self.assertEqual(manifest["framework"], "$ENV{CLICK_FRAMEWORK}")
         self.assertIn("nextfiles", manifest["hooks"])
@@ -26,7 +26,7 @@ class ProjectContractTests(unittest.TestCase):
         for path in ["qml/Main.qml", "qml/pages/HomePage.qml", "qml/pages/AccountSelectionPage.qml", "qml/pages/SettingsPage.qml", "qml/pages/LanguageSelectionPage.qml", "qml/pages/AboutPage.qml", "qml/backend/AuthCore.js", "qml/backend/AccountSessionAdapter.qml", "qml/backend/FilesApiClient.qml", "qml/backend/FilesController.qml", "scripts/desktop-test.sh", "assets/logo.svg", "assets/openstore-banner.svg", "README.md", "CHANGELOG.md", "LICENSE"]:
             self.assertTrue((ROOT / path).exists(), path)
         self.assertIn("AndroidNextcloudFilesReference", read_text("README.md"))
-        self.assertIn('appVersion: "0.0.1"', read_text("qml/pages/AboutPage.qml"))
+        self.assertIn('appVersion: "0.0.2"', read_text("qml/pages/AboutPage.qml"))
         self.assertIn('Version %1', read_text("qml/pages/AboutPage.qml"))
     def test_online_accounts_flow_contract(self):
         account_page = read_text("qml/pages/AccountSelectionPage.qml")
