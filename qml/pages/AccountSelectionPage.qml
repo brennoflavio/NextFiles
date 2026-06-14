@@ -346,6 +346,19 @@ Page {
 
                     height: visible ? units.gu(7) : 0
                     visible: isCloudAccount && (isAppService || isGenericCloudService)
+                    color: row.isSelected ? Qt.rgba(0.17, 0.5, 0.72, 0.16) : "transparent"
+
+                    onClicked: page.selectAccount(
+                        row.role("accountServiceHandle"),
+                        row.role("accountId"),
+                        row.role("displayName"),
+                        row.role("providerName"),
+                        rowProviderId,
+                        row.role("serviceName"),
+                        rowServiceId,
+                        rowServiceTypeId,
+                        row.role("enabled")
+                    )
 
                     RowLayout {
                         id: content
@@ -405,22 +418,6 @@ Page {
                                 maximumLineCount: 1
                                 opacity: row.isAppService && row.role("enabled") ? 0.72 : 0.9
                             }
-                        }
-
-                        Button {
-                            Layout.preferredWidth: units.gu(9)
-                            text: row.isSelected ? i18n.tr("Selected") : i18n.tr("Use")
-                            onClicked: page.selectAccount(
-                                row.role("accountServiceHandle"),
-                                row.role("accountId"),
-                                row.role("displayName"),
-                                row.role("providerName"),
-                                rowProviderId,
-                                row.role("serviceName"),
-                                rowServiceId,
-                                rowServiceTypeId,
-                                row.role("enabled")
-                            )
                         }
                     }
                 }

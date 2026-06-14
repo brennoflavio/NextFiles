@@ -38,6 +38,8 @@ class ProjectContractTests(unittest.TestCase):
         self.assertIn("Open Ubuntu Touch System Settings > Accounts", account_page)
         self.assertIn("function clearSelectedAccount()", account_page)
         self.assertIn("clearSelectedAccount()", account_page)
+        self.assertIn("onClicked: page.selectAccount(", account_page)
+        self.assertNotIn('text: row.isSelected ? i18n.tr("Selected") : i18n.tr("Use")', account_page)
         self.assertNotIn('selectedService.updateServiceEnabled(true)', account_page)
         self.assertIn('page.commitServerUrlInput("authenticate")', account_page)
         self.assertIn("<file>backend/AuthCore.js</file>", qrc)
