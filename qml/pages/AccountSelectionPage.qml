@@ -9,6 +9,8 @@ import "../backend/AuthCore.js" as AuthCore
 Page {
     id: page
 
+    property var appController
+
     readonly property string appApplicationId: "nextfiles.cloudsite_nextfiles"
     readonly property string nextcloudServiceId: "nextfiles.cloudsite_nextfiles_nextcloud"
     readonly property string owncloudServiceId: "nextfiles.cloudsite_nextfiles_owncloud"
@@ -50,7 +52,10 @@ Page {
         id: accountServices
         includeDisabled: true
 
-        onCountChanged: page.updateVisibleCloudAccounts()
+        onCountChanged: {
+            page.updateVisibleCloudAccounts()
+            Qt.callLater(page.restoreSelectedAccountFromSettings)
+        }
     }
 
     AccountService {
@@ -86,6 +91,16 @@ Page {
             accountSettings.serviceId = page.selectedServiceId
             accountSettings.serverUrl = page.normalizeServerUrl(page.serverUrl)
             accountSettings.avatarUrl = page.avatarUrl(accountSettings.serverUrl, userName)
+            if (page.appController && page.appController.accountChanged) {
+                page.appController.accountChanged(
+                    accountSettings.accountId,
+                    accountSettings.displayName,
+                    accountSettings.providerId,
+                    accountSettings.serviceId,
+                    accountSettings.serverUrl,
+                    accountSettings.avatarUrl
+                )
+            }
         }
 
         onAuthenticationError: {
@@ -153,7 +168,10 @@ Page {
         }
     }
 
-    Component.onCompleted: Qt.callLater(page.updateVisibleCloudAccounts)
+    Component.onCompleted: Qt.callLater(function() {
+        page.updateVisibleCloudAccounts()
+        page.restoreSelectedAccountFromSettings()
+    })
 
     Flickable {
         id: pageFlickable
@@ -341,8 +359,11 @@ Page {
                         || rowServiceId === rowProviderId
                         || rowServiceId === row.role("serviceName")
                             && rowServiceTypeId.length === 0
-                    property bool isSelected: page.selectedAccountId === row.role("accountId")
-                        && page.selectedServiceId === rowServiceId
+                    property bool isSelected: (page.selectedAccountId === row.role("accountId")
+                            && page.selectedServiceId === rowServiceId)
+                        || (page.selectedAccountId <= 0
+                            && accountSettings.accountId === row.role("accountId")
+                            && accountSettings.serviceId === rowServiceId)
 
                     height: visible ? units.gu(7) : 0
                     visible: isCloudAccount && (isAppService || isGenericCloudService)
@@ -529,6 +550,30 @@ Page {
         }
 
         return {}
+    }
+
+    function restoreSelectedAccountFromSettings() {
+        if (selectedAccountId > 0 || accountSettings.accountId <= 0 || accountSettings.providerId.length === 0) {
+            return
+        }
+
+        var appService = findPreferredAppService(accountSettings.accountId, accountSettings.providerId)
+        if (!appService.handle) {
+            return
+        }
+
+        selectedService.objectHandle = appService.handle
+        selectedAccountId = accountSettings.accountId
+        selectedDisplayName = accountSettings.displayName
+        selectedProviderId = accountSettings.providerId
+        selectedProviderName = accountSettings.providerId
+        selectedServiceName = appService.serviceName
+        selectedServiceId = appService.serviceId
+        selectedServiceTypeId = appService.serviceTypeId
+        selectedEnabled = appService.enabled
+        serverUrl = normalizeServerUrl(accountSettings.serverUrl)
+        serverUrlField.text = serverUrl
+        authorizationStatus = i18n.tr("Saved account selected. Verify again if needed.")
     }
 
     function findServerUrlForAccount(accountId, displayName) {

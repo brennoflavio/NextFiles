@@ -143,6 +143,11 @@ Page {
         onEntriesChanged: page.updateFilteredEntries()
     }
 
+    Connections {
+        target: appController
+        onAccountChanged: dataController.applyAccountSelection(accountId, displayName, providerId, serviceId, serverUrl, avatarUrl)
+    }
+
     Flickable {
         anchors { fill: parent; topMargin: page.header.height }
         contentWidth: width

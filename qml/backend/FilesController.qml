@@ -55,6 +55,7 @@ Item {
     }
 
     function refresh() {
+        session.setAccount(accountSettings.accountId, accountSettings.providerId, accountSettings.serviceId, accountSettings.serverUrl)
         var key = accountKey()
         if (key !== activeAccountKey) {
             clearAccountData()
@@ -63,6 +64,19 @@ Item {
         loading = true
         statusText = i18n.tr("Loading...")
         session.authenticate()
+    }
+
+    function applyAccountSelection(accountId, displayName, providerId, serviceId, serverUrl, avatarUrl) {
+        accountSettings.accountId = accountId
+        accountSettings.displayName = displayName || ""
+        accountSettings.providerId = providerId || ""
+        accountSettings.serviceId = serviceId || ""
+        accountSettings.serverUrl = serverUrl || ""
+        accountSettings.avatarUrl = avatarUrl || ""
+        session.setAccount(accountSettings.accountId, accountSettings.providerId, accountSettings.serviceId, accountSettings.serverUrl)
+        clearAccountData()
+        activeAccountKey = accountKey()
+        refreshTimer.restart()
     }
 
     function handleAccountChanged() {
@@ -108,6 +122,7 @@ Item {
 
     Component.onCompleted: {
         activeAccountKey = accountKey()
+        session.setAccount(accountSettings.accountId, accountSettings.providerId, accountSettings.serviceId, accountSettings.serverUrl)
         refresh()
     }
 }
