@@ -1,0 +1,14 @@
+{
+    "services": [
+        {
+            "name": "NextFiles",
+            "description": "Use this Nextcloud account for NextFiles.",
+            "provider": "nextcloud"
+        },
+        {
+            "name": "NextFiles",
+            "description": "Use this ownCloud account for NextFiles.",
+            "provider": "owncloud"
+        }
+    ]
+}

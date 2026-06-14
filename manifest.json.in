@@ -1,0 +1,16 @@
+{
+    "name": "nextfiles.cloudsite",
+    "description": "Native but simple Ubuntu Touch client for Nextcloud Files.",
+    "architecture": "$ENV{ARCH}",
+    "title": "NextFiles",
+    "hooks": {
+        "nextfiles": {
+            "accounts": "nextfiles.accounts",
+            "apparmor": "nextfiles.apparmor",
+            "desktop": "nextfiles.desktop"
+        }
+    },
+    "version": "0.1.0",
+    "maintainer": "Etherghost <noreply@cloudsite.se>",
+    "framework": "$ENV{CLICK_FRAMEWORK}"
+}

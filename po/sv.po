@@ -1,0 +1,39 @@
+# Swedish translations for NextFiles.
+msgid ""
+msgstr ""
+"Project-Id-Version: nextfiles.cloudsite\n"
+"Language: sv\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Account"
+msgstr "Konto"
+
+msgid "Language"
+msgstr "Språk"
+
+msgid "About"
+msgstr "Om"
+
+msgid "Foundation status"
+msgstr "Grundstatus"
+
+msgid "Ubuntu Touch Online Accounts only"
+msgstr "Endast Ubuntu Touch Online Accounts"
+
+msgid "Follow system language"
+msgstr "Följ systemspråk"
+
+msgid "Default"
+msgstr "Standard"
+
+msgid "Built-in source language"
+msgstr "Inbyggt källspråk"
+
+msgid "Initial translation"
+msgstr "Initial översättning"
+
+msgid "Version %1"
+msgstr "Version %1"
+
+msgid "License"
+msgstr "Licens"

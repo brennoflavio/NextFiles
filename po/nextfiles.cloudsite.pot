@@ -1,0 +1,94 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the nextfiles.cloudsite package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: nextfiles.cloudsite\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-06-14 12:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=CHARSET\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: qml/pages/AboutPage.qml:4 qml/pages/HomePage.qml:4
+msgid "About"
+msgstr ""
+
+#: qml/pages/AboutPage.qml:5
+msgid "License"
+msgstr ""
+
+#: qml/pages/AboutPage.qml:5
+msgid "This project is licensed under the MIT License."
+msgstr ""
+
+#: qml/pages/AboutPage.qml:5
+msgid ""
+"This project is not affiliated with, endorsed by, or sponsored by Nextcloud "
+"GmbH or the Nextcloud project. Nextcloud is a trademark of its respective "
+"owners."
+msgstr ""
+
+#: qml/pages/AboutPage.qml:5
+msgid "Version %1"
+msgstr ""
+
+#: qml/pages/AccountSelectionPage.qml:4 qml/pages/HomePage.qml:4
+msgid "Account"
+msgstr ""
+
+#: qml/pages/AccountSelectionPage.qml:6
+msgid "Ubuntu Touch Online Accounts only"
+msgstr ""
+
+#: qml/pages/AccountSelectionPage.qml:7
+msgid ""
+"The production app will use an existing Nextcloud or ownCloud account "
+"configured in Ubuntu Touch System Settings > Accounts. In-app username/"
+"password login is intentionally excluded."
+msgstr ""
+
+#: qml/pages/AccountSelectionPage.qml:8
+msgid ""
+"Account discovery and authorization will follow the proven NextNotes/"
+"NextNews pattern, using runtime-only credentials and minimal AppArmor "
+"permissions."
+msgstr ""
+
+#: qml/pages/HomePage.qml:4 qml/pages/LanguageSelectionPage.qml:5
+msgid "Language"
+msgstr ""
+
+#: qml/pages/HomePage.qml:11
+msgid "Foundation status"
+msgstr ""
+
+#: qml/pages/HomePage.qml:13
+msgid ""
+"This scaffold intentionally contains only the Ubuntu Touch project "
+"foundation. API, cache, sync, and editing behavior will be implemented after "
+"researching the Android reference app and the official Nextcloud APIs."
+msgstr ""
+
+#: qml/pages/LanguageSelectionPage.qml:5
+msgid "Built-in source language"
+msgstr ""
+
+#: qml/pages/LanguageSelectionPage.qml:5
+msgid "Default"
+msgstr ""
+
+#: qml/pages/LanguageSelectionPage.qml:5
+msgid "Follow system language"
+msgstr ""
+
+#: qml/pages/LanguageSelectionPage.qml:5
+msgid "Initial translation"
+msgstr ""
