@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: nextfiles.cloudsite\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-14 17:41+0000\n"
+"POT-Creation-Date: 2026-06-14 17:48+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,6 +16,39 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
+
+#: qml/backend/AccountSessionAdapter.qml:66
+msgid ""
+"Authentication succeeded, but the required Online Accounts credentials were "
+"not available."
+msgstr ""
+
+#: qml/backend/AccountSessionAdapter.qml:93
+msgid "Authentication failed: %1"
+msgstr ""
+
+#: qml/backend/AccountSessionAdapter.qml:101
+msgid "Desktop test credentials are incomplete."
+msgstr ""
+
+#: qml/backend/AccountSessionAdapter.qml:121
+msgid ""
+"No account selected. Open Account first and authorize a Nextcloud account."
+msgstr ""
+
+#: qml/backend/AccountSessionAdapter.qml:127
+msgid "No server URL configured. Open Account and authorize the OS account."
+msgstr ""
+
+#: qml/backend/AccountSessionAdapter.qml:152
+msgid "Waiting for Online Accounts..."
+msgstr ""
+
+#: qml/backend/AccountSessionAdapter.qml:154
+msgid ""
+"Selected Online Accounts service was not found. Open Account and verify the "
+"account again."
+msgstr ""
 
 #: qml/pages/AboutPage.qml:12 qml/pages/HomePage.qml:188
 msgid "About"
@@ -40,27 +73,145 @@ msgid ""
 "owners."
 msgstr ""
 
-#: qml/pages/AccountSelectionPage.qml:11 qml/pages/HomePage.qml:31
+#: qml/pages/AccountSelectionPage.qml:28
+msgid "Select an account and authorize it for NextFiles."
+msgstr ""
+
+#: qml/pages/AccountSelectionPage.qml:35
+msgid "Accounts"
+msgstr ""
+
+#: qml/pages/AccountSelectionPage.qml:78
+msgid ""
+"Authorization succeeded, but the Ubuntu Touch account did not expose a "
+"server address for NextFiles."
+msgstr ""
+
+#: qml/pages/AccountSelectionPage.qml:80
+msgid ""
+"Authorization succeeded for %1. Credentials are available to the app, but "
+"were not displayed or stored."
+msgstr ""
+
+#: qml/pages/AccountSelectionPage.qml:101
+msgid ""
+"Authorization failed: %1. If the system did not show an Online Accounts "
+"prompt, open System Settings > Accounts and allow NextFiles for this "
+"account, then try again."
+msgstr ""
+
+#: qml/pages/AccountSelectionPage.qml:124
+msgid "System account authorization completed. Verifying access..."
+msgstr ""
+
+#: qml/pages/AccountSelectionPage.qml:127
+msgid ""
+"System account authorization was cancelled or did not return an account."
+msgstr ""
+
+#: qml/pages/AccountSelectionPage.qml:181 qml/pages/HomePage.qml:31
 #: qml/pages/HomePage.qml:161
 msgid "Account"
 msgstr ""
 
-#: qml/pages/AccountSelectionPage.qml:36
-msgid "Ubuntu Touch Online Accounts only"
+#: qml/pages/AccountSelectionPage.qml:248
+msgid "Server address"
 msgstr ""
 
-#: qml/pages/AccountSelectionPage.qml:42
-msgid ""
-"The production app will use an existing Nextcloud or ownCloud account "
-"configured in Ubuntu Touch System Settings > Accounts. In-app username/"
-"password login is intentionally excluded."
+#: qml/pages/AccountSelectionPage.qml:256
+msgid "https://cloud.example.com"
 msgstr ""
 
-#: qml/pages/AccountSelectionPage.qml:48
+#: qml/pages/AccountSelectionPage.qml:265
 msgid ""
-"Account discovery and authorization will follow the proven NextNotes/"
-"NextNews pattern, using runtime-only credentials and minimal AppArmor "
-"permissions."
+"The account still comes from Ubuntu Touch Online Accounts. Edit this only if "
+"the system account did not expose the correct server address."
+msgstr ""
+
+#: qml/pages/AccountSelectionPage.qml:273
+msgid "Available accounts"
+msgstr ""
+
+#: qml/pages/AccountSelectionPage.qml:299
+msgid "No Nextcloud account found"
+msgstr ""
+
+#: qml/pages/AccountSelectionPage.qml:306
+msgid ""
+"Add a Nextcloud or ownCloud account in Ubuntu Touch System Settings > "
+"Accounts. Then return here and select it."
+msgstr ""
+
+#: qml/pages/AccountSelectionPage.qml:401
+msgid "Selected"
+msgstr ""
+
+#: qml/pages/AccountSelectionPage.qml:401
+msgid "Use"
+msgstr ""
+
+#: qml/pages/AccountSelectionPage.qml:424
+msgid "Authorize"
+msgstr ""
+
+#: qml/pages/AccountSelectionPage.qml:431
+msgid "Verify"
+msgstr ""
+
+#: qml/pages/AccountSelectionPage.qml:447
+msgid "Diagnostics"
+msgstr ""
+
+#: qml/pages/AccountSelectionPage.qml:447
+msgid "Hide diagnostics"
+msgstr ""
+
+#: qml/pages/AccountSelectionPage.qml:454
+msgid ""
+"Discovered services: %1\n"
+"Selected accountId=%2 providerId=%3 serviceId=%4 serviceTypeId=%5 enabled=%6"
+msgstr ""
+
+#: qml/pages/AccountSelectionPage.qml:502
+msgid "Selected %1. Verifying authorization..."
+msgstr ""
+
+#: qml/pages/AccountSelectionPage.qml:653
+#: qml/pages/AccountSelectionPage.qml:666
+msgid "Select an account first."
+msgstr ""
+
+#: qml/pages/AccountSelectionPage.qml:671
+msgid "Verifying Online Accounts authorization..."
+msgstr ""
+
+#: qml/pages/AccountSelectionPage.qml:725
+msgid ""
+"No account is saved yet. Select a Nextcloud account below, authorize it, and "
+"verify access."
+msgstr ""
+
+#: qml/pages/AccountSelectionPage.qml:728
+msgid ""
+"%1 on %2\n"
+"providerId=%3 serviceId=%4"
+msgstr ""
+
+#: qml/pages/AccountSelectionPage.qml:729
+msgid "Saved account"
+msgstr ""
+
+#: qml/pages/AccountSelectionPage.qml:730
+msgid "server URL missing"
+msgstr ""
+
+#: qml/pages/AccountSelectionPage.qml:742
+#: qml/pages/AccountSelectionPage.qml:770
+msgid "No account selected"
+msgstr ""
+
+#: qml/pages/AccountSelectionPage.qml:753
+msgid "The selected Ubuntu Touch account did not expose a server address."
 msgstr ""
 
 #: qml/pages/HomePage.qml:23

@@ -23,7 +23,17 @@ class ProjectContractTests(unittest.TestCase):
         self.assertIn('"provider": "owncloud"', accounts)
         self.assertIn("Use this Nextcloud account for NextFiles.", accounts)
     def test_runtime_files_and_docs_exist(self):
-        for path in ["qml/Main.qml", "qml/pages/HomePage.qml", "qml/pages/AccountSelectionPage.qml", "qml/pages/LanguageSelectionPage.qml", "qml/pages/AboutPage.qml", "assets/logo.svg", "assets/openstore-banner.svg", "README.md", "CHANGELOG.md", "LICENSE"]:
+        for path in ["qml/Main.qml", "qml/pages/HomePage.qml", "qml/pages/AccountSelectionPage.qml", "qml/pages/SettingsPage.qml", "qml/pages/LanguageSelectionPage.qml", "qml/pages/AboutPage.qml", "qml/backend/AuthCore.js", "qml/backend/AccountSessionAdapter.qml", "assets/logo.svg", "assets/openstore-banner.svg", "README.md", "CHANGELOG.md", "LICENSE"]:
             self.assertTrue((ROOT / path).exists(), path)
         self.assertIn("AndroidNextcloudFilesReference", read_text("README.md"))
+    def test_online_accounts_flow_contract(self):
+        account_page = read_text("qml/pages/AccountSelectionPage.qml")
+        qrc = read_text("qml/qml.qrc")
+        self.assertIn('appApplicationId: "nextfiles.cloudsite_nextfiles"', account_page)
+        self.assertIn('nextcloudServiceId: "nextfiles.cloudsite_nextfiles_nextcloud"', account_page)
+        self.assertIn('owncloudServiceId: "nextfiles.cloudsite_nextfiles_owncloud"', account_page)
+        self.assertIn('selectedService.updateServiceEnabled(true)', account_page)
+        self.assertIn('page.commitServerUrlInput("authenticate")', account_page)
+        self.assertIn("<file>backend/AuthCore.js</file>", qrc)
+        self.assertIn("<file>backend/AccountSessionAdapter.qml</file>", qrc)
 if __name__ == "__main__": unittest.main()

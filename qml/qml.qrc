@@ -7,5 +7,7 @@
         <file>pages/LanguageSelectionPage.qml</file>
         <file>pages/AboutPage.qml</file>
         <file>backend/AppController.qml</file>
+        <file>backend/AuthCore.js</file>
+        <file>backend/AccountSessionAdapter.qml</file>
     </qresource>
 </RCC>
