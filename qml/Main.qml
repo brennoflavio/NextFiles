@@ -21,7 +21,7 @@ MainView {
         id: appController
         appName: "NextFiles"
         appDescription: "Native but simple Ubuntu Touch client for Nextcloud Files."
-        apiNote: "Nextcloud Files/WebDAV integration is not implemented yet."
+        apiNote: "Root Files/WebDAV listing proof of concept is implemented. Full file browsing, upload and sync are not implemented yet."
     }
 
     PageStack {

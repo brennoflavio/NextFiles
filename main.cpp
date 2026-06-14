@@ -1,12 +1,103 @@
+#include <QDir>
 #include <QFile>
 #include <QGuiApplication>
 #include <QHash>
 #include <QQuickView>
 #include <QQmlContext>
 #include <QSettings>
+#include <QSize>
 #include <QString>
+#include <QUrl>
+#include <QtGlobal>
+#include <initializer_list>
 
 namespace {
+QString environmentValue(const char *name)
+{
+    return QString::fromLocal8Bit(qgetenv(name)).trimmed();
+}
+
+QString unquoteEnvValue(QString value)
+{
+    value = value.trimmed();
+    if (value.size() >= 2) {
+        const QChar first = value.front();
+        const QChar last = value.back();
+        if ((first == QLatin1Char('"') && last == QLatin1Char('"'))
+                || (first == QLatin1Char('\'') && last == QLatin1Char('\''))) {
+            value = value.mid(1, value.size() - 2);
+        }
+    }
+    return value;
+}
+
+QHash<QString, QString> readEnvFile(const QString &path)
+{
+    QHash<QString, QString> values;
+    QFile file(path);
+    if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
+        return values;
+    }
+
+    const QString content = QString::fromUtf8(file.readAll());
+    for (const QString &rawLine : content.split(QLatin1Char('\n'))) {
+        const QString line = rawLine.trimmed();
+        if (line.isEmpty() || line.startsWith(QLatin1Char('#'))) {
+            continue;
+        }
+
+        const int separator = line.indexOf(QLatin1Char('='));
+        if (separator <= 0) {
+            continue;
+        }
+
+        values.insert(line.left(separator).trimmed(), unquoteEnvValue(line.mid(separator + 1)));
+    }
+    return values;
+}
+
+QHash<QString, QString> readDesktopTestEnvFile()
+{
+    QStringList candidates;
+    candidates << QDir::current().filePath(QStringLiteral(".clickable/nextfiles-desktop-env.local"));
+    candidates << QDir::current().filePath(QStringLiteral(".env.test.local"));
+
+    QDir appDir(QCoreApplication::applicationDirPath());
+    for (int i = 0; i < 6; ++i) {
+        candidates << appDir.filePath(QStringLiteral(".clickable/nextfiles-desktop-env.local"));
+        candidates << appDir.filePath(QStringLiteral(".env.test.local"));
+        appDir.cdUp();
+    }
+
+    for (const QString &candidate : candidates) {
+        const QHash<QString, QString> values = readEnvFile(candidate);
+        if (!values.isEmpty()) {
+            return values;
+        }
+    }
+    return {};
+}
+
+QString configValue(const QHash<QString, QString> &fileValues, const char *name)
+{
+    const QString env = environmentValue(name);
+    if (!env.isEmpty()) {
+        return env;
+    }
+    return fileValues.value(QString::fromLatin1(name)).trimmed();
+}
+
+QString firstConfigValue(const QHash<QString, QString> &fileValues, std::initializer_list<const char *> names)
+{
+    for (const char *name : names) {
+        const QString value = configValue(fileValues, name);
+        if (!value.isEmpty()) {
+            return value;
+        }
+    }
+    return QString();
+}
+
 QString localeForLanguageCode(const QString &languageCode)
 {
     static const QHash<QString, QString> localeMap = {
@@ -14,22 +105,6 @@ QString localeForLanguageCode(const QString &languageCode)
         {QStringLiteral("sv"), QStringLiteral("sv_SE.UTF-8")},
     };
     return localeMap.value(languageCode, QString());
-}
-
-bool desktopFlagFromFile(const QString &fileName, const QString &key)
-{
-    QFile file(QStringLiteral(".clickable/") + fileName);
-    if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
-        return false;
-    }
-
-    while (!file.atEnd()) {
-        const QString line = QString::fromUtf8(file.readLine()).trimmed();
-        if (line == key + QStringLiteral("=1") || line == key + QStringLiteral("=\"1\"")) {
-            return true;
-        }
-    }
-    return false;
 }
 }
 
@@ -57,12 +132,24 @@ int main(int argc, char *argv[])
     QGuiApplication app(argc, argv);
     app.setApplicationName(QStringLiteral("nextfiles.cloudsite"));
 
-    const bool desktopDarkMode = desktopLarge
-        && !qEnvironmentVariableIsSet("NEXTFILES_DESKTOP_LIGHT_MODE");
+    const QHash<QString, QString> desktopEnv = desktopLarge ? readDesktopTestEnvFile() : QHash<QString, QString>();
+    const bool desktopDarkMode = desktopLarge && !qEnvironmentVariableIsSet("NEXTFILES_DESKTOP_LIGHT_MODE");
+    const QString desktopTestServer = firstConfigValue(desktopEnv, {"NEXTFILES_TEST_SERVER", "NEXTCLOUD_TEST_SERVER", "NEXTNEWS_TEST_SERVER", "NEXTNOTES_TEST_SERVER"});
+    const QString desktopTestUserName = firstConfigValue(desktopEnv, {"NEXTFILES_TEST_USERNAME", "NEXTCLOUD_TEST_USERNAME", "NEXTNEWS_TEST_USERNAME", "NEXTNOTES_TEST_USERNAME"});
+    const QString desktopTestSecret = firstConfigValue(desktopEnv, {"NEXTFILES_TEST_APP_PASSWORD", "NEXTCLOUD_TEST_APP_PASSWORD", "NEXTNEWS_TEST_APP_PASSWORD", "NEXTNOTES_TEST_APP_PASSWORD"});
+    const bool desktopTestAuthEnabled = desktopLarge
+        && firstConfigValue(desktopEnv, {"NEXTFILES_DESKTOP_TEST_AUTH", "NEXTCLOUD_DESKTOP_TEST_AUTH", "NEXTNEWS_DESKTOP_TEST_AUTH", "NEXTNOTES_DESKTOP_TEST_AUTH"}) == QStringLiteral("1")
+        && !desktopTestServer.isEmpty()
+        && !desktopTestUserName.isEmpty()
+        && !desktopTestSecret.isEmpty();
 
     QQuickView view;
     view.rootContext()->setContextProperty(QStringLiteral("desktopLarge"), desktopLarge);
     view.rootContext()->setContextProperty(QStringLiteral("desktopDarkMode"), desktopDarkMode);
+    view.rootContext()->setContextProperty(QStringLiteral("desktopTestAuthEnabled"), desktopTestAuthEnabled);
+    view.rootContext()->setContextProperty(QStringLiteral("desktopTestServerUrl"), desktopTestAuthEnabled ? desktopTestServer : QString());
+    view.rootContext()->setContextProperty(QStringLiteral("desktopTestUserName"), desktopTestAuthEnabled ? desktopTestUserName : QString());
+    view.rootContext()->setContextProperty(QStringLiteral("desktopTestSecret"), desktopTestAuthEnabled ? desktopTestSecret : QString());
     view.setSource(QUrl(QStringLiteral("qrc:/Main.qml")));
     view.setResizeMode(QQuickView::SizeRootObjectToView);
     if (desktopLarge) {
@@ -70,9 +157,10 @@ int main(int argc, char *argv[])
     }
     view.show();
 
-    qInfo("NextFiles desktopLarge=%s desktopDarkMode=%s",
+    qInfo("NextFiles desktopLarge=%s desktopDarkMode=%s desktopTestAuth=%s",
         desktopLarge ? "true" : "false",
-        desktopDarkMode ? "true" : "false");
+        desktopDarkMode ? "true" : "false",
+        desktopTestAuthEnabled ? "true" : "false");
 
     return app.exec();
 }

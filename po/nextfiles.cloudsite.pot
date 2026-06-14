@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: nextfiles.cloudsite\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-14 17:48+0000\n"
+"POT-Creation-Date: 2026-06-14 18:03+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -50,7 +50,48 @@ msgid ""
 "account again."
 msgstr ""
 
-#: qml/pages/AboutPage.qml:12 qml/pages/HomePage.qml:188
+#: qml/backend/FilesApiClient.qml:12
+msgid "Account credentials are incomplete."
+msgstr ""
+
+#: qml/backend/FilesApiClient.qml:27
+msgid "Files request failed with HTTP %1."
+msgstr ""
+
+#: qml/backend/FilesApiClient.qml:36
+msgid ""
+"Files request failed because the network request could not be completed."
+msgstr ""
+
+#: qml/backend/FilesApiClient.qml:40
+msgid "Files request timed out."
+msgstr ""
+
+#: qml/backend/FilesApiClient.qml:56
+msgid "File"
+msgstr ""
+
+#: qml/backend/FilesApiClient.qml:56
+msgid "Folder"
+msgstr ""
+
+#: qml/backend/FilesController.qml:7
+msgid "Select an account to load root Files/WebDAV entries."
+msgstr ""
+
+#: qml/backend/FilesController.qml:42
+msgid "Loaded %1 item(s)."
+msgstr ""
+
+#: qml/backend/FilesController.qml:42
+msgid "No items found."
+msgstr ""
+
+#: qml/backend/FilesController.qml:52 qml/pages/HomePage.qml:53
+msgid "Loading..."
+msgstr ""
+
+#: qml/pages/AboutPage.qml:12 qml/pages/HomePage.qml:93
 msgid "About"
 msgstr ""
 
@@ -58,15 +99,15 @@ msgstr ""
 msgid "Version %1"
 msgstr ""
 
-#: qml/pages/AboutPage.qml:73
+#: qml/pages/AboutPage.qml:74
 msgid "License"
 msgstr ""
 
-#: qml/pages/AboutPage.qml:79
+#: qml/pages/AboutPage.qml:80
 msgid "This project is licensed under the MIT License."
 msgstr ""
 
-#: qml/pages/AboutPage.qml:92
+#: qml/pages/AboutPage.qml:93
 msgid ""
 "This project is not affiliated with, endorsed by, or sponsored by Nextcloud "
 "GmbH or the Nextcloud project. Nextcloud is a trademark of its respective "
@@ -109,8 +150,8 @@ msgid ""
 "System account authorization was cancelled or did not return an account."
 msgstr ""
 
-#: qml/pages/AccountSelectionPage.qml:181 qml/pages/HomePage.qml:31
-#: qml/pages/HomePage.qml:161
+#: qml/pages/AccountSelectionPage.qml:181 qml/pages/HomePage.qml:20
+#: qml/pages/HomePage.qml:88
 msgid "Account"
 msgstr ""
 
@@ -214,34 +255,39 @@ msgstr ""
 msgid "The selected Ubuntu Touch account did not expose a server address."
 msgstr ""
 
-#: qml/pages/HomePage.qml:23
+#: qml/pages/HomePage.qml:18
 msgid "Menu"
 msgstr ""
 
-#: qml/pages/HomePage.qml:90
-msgid "Foundation status"
+#: qml/pages/HomePage.qml:21 qml/pages/HomePage.qml:53
+msgid "Refresh"
 msgstr ""
 
-#: qml/pages/HomePage.qml:103
-msgid ""
-"This scaffold intentionally contains only the Ubuntu Touch project "
-"foundation. API, cache, sync, and editing behavior will be implemented after "
-"researching the Android reference app and the official Nextcloud APIs."
+#: qml/pages/HomePage.qml:51
+msgid "Status"
 msgstr ""
 
-#: qml/pages/HomePage.qml:154
+#: qml/pages/HomePage.qml:54
+msgid "Root files"
+msgstr ""
+
+#: qml/pages/HomePage.qml:63
+msgid "Untitled"
+msgstr ""
+
+#: qml/pages/HomePage.qml:87
 msgid "Nextcloud account"
 msgstr ""
 
-#: qml/pages/HomePage.qml:169
+#: qml/pages/HomePage.qml:90
 msgid "App"
 msgstr ""
 
-#: qml/pages/HomePage.qml:176 qml/pages/SettingsPage.qml:12
+#: qml/pages/HomePage.qml:91 qml/pages/SettingsPage.qml:12
 msgid "Settings"
 msgstr ""
 
-#: qml/pages/HomePage.qml:182 qml/pages/LanguageSelectionPage.qml:18
+#: qml/pages/HomePage.qml:92 qml/pages/LanguageSelectionPage.qml:18
 msgid "Language"
 msgstr ""
 

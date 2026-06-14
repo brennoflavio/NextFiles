@@ -23,9 +23,11 @@ class ProjectContractTests(unittest.TestCase):
         self.assertIn('"provider": "owncloud"', accounts)
         self.assertIn("Use this Nextcloud account for NextFiles.", accounts)
     def test_runtime_files_and_docs_exist(self):
-        for path in ["qml/Main.qml", "qml/pages/HomePage.qml", "qml/pages/AccountSelectionPage.qml", "qml/pages/SettingsPage.qml", "qml/pages/LanguageSelectionPage.qml", "qml/pages/AboutPage.qml", "qml/backend/AuthCore.js", "qml/backend/AccountSessionAdapter.qml", "assets/logo.svg", "assets/openstore-banner.svg", "README.md", "CHANGELOG.md", "LICENSE"]:
+        for path in ["qml/Main.qml", "qml/pages/HomePage.qml", "qml/pages/AccountSelectionPage.qml", "qml/pages/SettingsPage.qml", "qml/pages/LanguageSelectionPage.qml", "qml/pages/AboutPage.qml", "qml/backend/AuthCore.js", "qml/backend/AccountSessionAdapter.qml", "qml/backend/FilesApiClient.qml", "qml/backend/FilesController.qml", "scripts/desktop-test.sh", "assets/logo.svg", "assets/openstore-banner.svg", "README.md", "CHANGELOG.md", "LICENSE"]:
             self.assertTrue((ROOT / path).exists(), path)
         self.assertIn("AndroidNextcloudFilesReference", read_text("README.md"))
+        self.assertIn('appVersion: "0.1.0"', read_text("qml/pages/AboutPage.qml"))
+        self.assertIn('Version %1', read_text("qml/pages/AboutPage.qml"))
     def test_online_accounts_flow_contract(self):
         account_page = read_text("qml/pages/AccountSelectionPage.qml")
         qrc = read_text("qml/qml.qrc")
@@ -36,4 +38,16 @@ class ProjectContractTests(unittest.TestCase):
         self.assertIn('page.commitServerUrlInput("authenticate")', account_page)
         self.assertIn("<file>backend/AuthCore.js</file>", qrc)
         self.assertIn("<file>backend/AccountSessionAdapter.qml</file>", qrc)
+    def test_desktop_test_and_api_contract(self):
+        main = read_text("main.cpp")
+        script = read_text("scripts/desktop-test.sh")
+        api = read_text("qml/backend/FilesApiClient.qml")
+        qrc = read_text("qml/qml.qrc")
+        self.assertIn("NEXTFILES_DESKTOP_TEST_AUTH", main)
+        self.assertIn("NEXTCLOUD_TEST_SERVER", main)
+        self.assertIn("NEXTNEWS_TEST_SERVER", script)
+        self.assertIn("/remote.php/dav/files/", api)
+        self.assertIn("PROPFIND", api)
+        self.assertIn("<file>backend/FilesApiClient.qml</file>", qrc)
+        self.assertIn("<file>backend/FilesController.qml</file>", qrc)
 if __name__ == "__main__": unittest.main()

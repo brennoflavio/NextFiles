@@ -52,7 +52,8 @@ Page {
                 Layout.fillWidth: true
                 text: i18n.tr("Version %1").arg(page.appVersion)
                 horizontalAlignment: Text.AlignHCenter
-                opacity: 0.75
+                color: theme.palette.normal.backgroundText
+                font.bold: true
             }
 
             Label {

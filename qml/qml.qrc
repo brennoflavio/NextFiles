@@ -9,5 +9,7 @@
         <file>backend/AppController.qml</file>
         <file>backend/AuthCore.js</file>
         <file>backend/AccountSessionAdapter.qml</file>
+        <file>backend/FilesController.qml</file>
+        <file>backend/FilesApiClient.qml</file>
     </qresource>
 </RCC>

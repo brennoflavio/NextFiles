@@ -8,7 +8,7 @@ NextFiles is not affiliated with, endorsed by, or sponsored by Nextcloud GmbH or
 
 ## Current Status
 
-Shared Ubuntu Touch application shell is in place: hamburger navigation, settings, language selection, about page, Online Accounts/AppArmor declarations, icons, translation scaffold, and desktop dark debug support. The account page now uses the same Online Accounts discovery/authorization pattern as NextNews, including automatic verification after account selection. Files API, local cache, and sync are not implemented yet.
+Shared Ubuntu Touch application shell is in place: hamburger navigation, settings, language selection, about page, Online Accounts/AppArmor declarations, icons, translation scaffold, desktop dark debug support, and desktop test-account support. The account page uses the same Online Accounts discovery/authorization pattern as NextNews, including automatic verification after account selection. A first read-only Files/WebDAV root listing proof of concept is implemented. Full file browsing, upload, cache, and sync are not implemented yet.
 
 ## Authentication
 
@@ -26,7 +26,10 @@ V1 will use Ubuntu Touch Online Accounts only. Users should add a Nextcloud or o
 ```bash
 ~/.local/bin/clickable desktop --arch amd64
 ~/.local/bin/clickable script desktop-dark
+scripts/desktop-test.sh
 ```
+
+`scripts/desktop-test.sh` reads `.env.test.local` if present, otherwise the existing sibling NextNews/NextNotes test env files. It maps the test account into `NEXTFILES_*` variables at runtime and does not commit credentials.
 
 ## Test
 
