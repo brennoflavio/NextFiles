@@ -36,6 +36,8 @@ class ProjectContractTests(unittest.TestCase):
         self.assertIn('owncloudServiceId: "nextfiles.cloudsite_nextfiles_owncloud"', account_page)
         self.assertIn("service-not-enabled", account_page)
         self.assertIn("Open Ubuntu Touch System Settings > Accounts", account_page)
+        self.assertIn("function clearSelectedAccount()", account_page)
+        self.assertIn("clearSelectedAccount()", account_page)
         self.assertNotIn('selectedService.updateServiceEnabled(true)', account_page)
         self.assertIn('page.commitServerUrlInput("authenticate")', account_page)
         self.assertIn("<file>backend/AuthCore.js</file>", qrc)

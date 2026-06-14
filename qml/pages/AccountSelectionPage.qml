@@ -686,10 +686,23 @@ Page {
                 + " serviceId=" + selectedServiceId
             )
             authorizationStatus = i18n.tr("This account is not allowed for NextFiles yet. Open Ubuntu Touch System Settings > Accounts, select the Nextcloud account, allow NextFiles, then return here and select the account again.")
+            clearSelectedAccount()
             return
         }
 
         selectedService.authenticate({})
+    }
+
+    function clearSelectedAccount() {
+        selectedService.objectHandle = null
+        selectedAccountId = 0
+        selectedDisplayName = ""
+        selectedProviderName = ""
+        selectedProviderId = ""
+        selectedServiceName = ""
+        selectedServiceId = ""
+        selectedServiceTypeId = ""
+        selectedEnabled = false
     }
 
     function commitServerUrlInput(action) {

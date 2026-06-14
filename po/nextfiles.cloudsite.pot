@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: nextfiles.cloudsite\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-14 18:50+0000\n"
+"POT-Creation-Date: 2026-06-14 18:58+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -240,32 +240,32 @@ msgid ""
 "return here and select the account again."
 msgstr ""
 
-#: qml/pages/AccountSelectionPage.qml:727
+#: qml/pages/AccountSelectionPage.qml:740
 msgid ""
 "No account is saved yet. Select a Nextcloud account below, authorize it, and "
 "verify access."
 msgstr ""
 
-#: qml/pages/AccountSelectionPage.qml:730
+#: qml/pages/AccountSelectionPage.qml:743
 msgid ""
 "%1 on %2\n"
 "providerId=%3 serviceId=%4"
 msgstr ""
 
-#: qml/pages/AccountSelectionPage.qml:731
+#: qml/pages/AccountSelectionPage.qml:744
 msgid "Saved account"
 msgstr ""
 
-#: qml/pages/AccountSelectionPage.qml:732
+#: qml/pages/AccountSelectionPage.qml:745
 msgid "server URL missing"
 msgstr ""
 
-#: qml/pages/AccountSelectionPage.qml:744
-#: qml/pages/AccountSelectionPage.qml:772
+#: qml/pages/AccountSelectionPage.qml:757
+#: qml/pages/AccountSelectionPage.qml:785
 msgid "No account selected"
 msgstr ""
 
-#: qml/pages/AccountSelectionPage.qml:755
+#: qml/pages/AccountSelectionPage.qml:768
 msgid "The selected Ubuntu Touch account did not expose a server address."
 msgstr ""
 
