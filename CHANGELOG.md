@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-## 0.1.0 - 2026-06-14
+## 0.0.1 - 2026-06-14
 
 - Initial Ubuntu Touch scaffold for NextFiles.
 - Added Clickable/CMake project structure.

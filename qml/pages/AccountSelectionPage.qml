@@ -394,6 +394,17 @@ Page {
                                 maximumLineCount: 1
                                 opacity: 0.72
                             }
+
+                            Label {
+                                Layout.fillWidth: true
+                                text: row.isAppService
+                                    ? (row.role("enabled") ? i18n.tr("Allowed for NextFiles") : i18n.tr("Allow NextFiles in Ubuntu Touch account settings first"))
+                                    : i18n.tr("Nextcloud account discovered")
+                                textSize: Label.Small
+                                elide: Text.ElideRight
+                                maximumLineCount: 1
+                                opacity: row.isAppService && row.role("enabled") ? 0.72 : 0.9
+                            }
                         }
 
                         Button {
@@ -415,30 +426,18 @@ Page {
                 }
             }
 
-            RowLayout {
+            Button {
                 Layout.fillWidth: true
-                spacing: units.gu(1)
-
-                Button {
-                    Layout.fillWidth: true
-                    text: i18n.tr("Authorize")
-                    enabled: page.selectedAccountId > 0
-                    onClicked: page.authorizeSelectedAccount()
-                }
-
-                Button {
-                    Layout.fillWidth: true
-                    text: i18n.tr("Verify")
-                    enabled: page.selectedAccountId > 0
-                    onClicked: page.authenticateSelectedAccount()
-                }
+                text: i18n.tr("Verify selected account")
+                enabled: page.selectedAccountId > 0
+                onClicked: page.authenticateSelectedAccount()
             }
 
             Label {
                 Layout.fillWidth: true
                 text: authorizationStatus
-                elide: Text.ElideRight
-                maximumLineCount: 2
+                wrapMode: Text.WordWrap
+                maximumLineCount: 5
                 opacity: 0.82
             }
 
@@ -680,10 +679,13 @@ Page {
         )
 
         if (!selectedEnabled) {
-            console.log("NextFiles OnlineAccountsAuthorization enabling serviceId=" + selectedServiceId)
-            selectedService.updateServiceEnabled(true)
-            selectedEnabled = true
-            enableThenAuthenticateTimer.start()
+            console.log(
+                "NextFiles OnlineAccountsAuthorization service-not-enabled"
+                + " accountId=" + selectedAccountId
+                + " providerId=" + selectedProviderId
+                + " serviceId=" + selectedServiceId
+            )
+            authorizationStatus = i18n.tr("This account is not allowed for NextFiles yet. Open Ubuntu Touch System Settings > Accounts, select the Nextcloud account, allow NextFiles, then return here and select the account again.")
             return
         }
 

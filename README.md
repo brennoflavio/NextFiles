@@ -8,11 +8,11 @@ NextFiles is not affiliated with, endorsed by, or sponsored by Nextcloud GmbH or
 
 ## Current Status
 
-Shared Ubuntu Touch application shell is in place: hamburger/search/avatar top bar, hamburger navigation, settings, language selection, about page, Online Accounts/AppArmor declarations, icons, translation scaffold, desktop dark debug support, and desktop test-account support. The account page uses the same Online Accounts discovery/authorization pattern as NextNews, including automatic verification after account selection. A first read-only Files/WebDAV root listing proof of concept is implemented. Full file browsing, upload, cache, and sync are not implemented yet.
+Shared Ubuntu Touch application shell is in place: hamburger/search/avatar top bar, hamburger navigation, settings, language selection, about page, Online Accounts/AppArmor declarations, icons, translation scaffold, desktop dark debug support, and desktop test-account support. The account page discovers Ubuntu Touch Nextcloud/ownCloud accounts, guides the user to allow NextFiles in OS account settings when needed, and verifies automatically after selecting an allowed account. A first read-only Files/WebDAV root listing proof of concept is implemented. Full file browsing, upload, cache, and sync are not implemented yet.
 
 ## Authentication
 
-V1 will use Ubuntu Touch Online Accounts only. Users should add a Nextcloud or ownCloud account in Ubuntu Touch System Settings > Accounts, then select it in NextFiles. The app attempts to enable and verify its service entry automatically after selection and keeps credentials only in memory.
+V1 will use Ubuntu Touch Online Accounts only. Users should add a Nextcloud or ownCloud account in Ubuntu Touch System Settings > Accounts, allow NextFiles for that account in the OS account settings, then select it in NextFiles. Once the account is allowed, the app verifies access automatically and keeps credentials only in memory.
 
 ## Build
 

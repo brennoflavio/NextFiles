@@ -37,3 +37,24 @@ msgstr "Version %1"
 
 msgid "License"
 msgstr "Licens"
+
+msgid "No Nextcloud account found"
+msgstr "Inget Nextcloud-konto hittades"
+
+msgid "Add a Nextcloud or ownCloud account in Ubuntu Touch System Settings > Accounts. Then return here and select it."
+msgstr "Lägg till ett Nextcloud- eller ownCloud-konto i Ubuntu Touch systeminställningar > Konton. Gå sedan tillbaka hit och välj det."
+
+msgid "Allowed for NextFiles"
+msgstr "Tillåtet för NextFiles"
+
+msgid "Allow NextFiles in Ubuntu Touch account settings first"
+msgstr "Tillåt först NextFiles i Ubuntu Touch-kontoinställningarna"
+
+msgid "Nextcloud account discovered"
+msgstr "Nextcloud-konto hittat"
+
+msgid "Verify selected account"
+msgstr "Verifiera valt konto"
+
+msgid "This account is not allowed for NextFiles yet. Open Ubuntu Touch System Settings > Accounts, select the Nextcloud account, allow NextFiles, then return here and select the account again."
+msgstr "Det här kontot är inte tillåtet för NextFiles än. Öppna Ubuntu Touch systeminställningar > Konton, välj Nextcloud-kontot, tillåt NextFiles och gå sedan tillbaka hit och välj kontot igen."
