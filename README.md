@@ -8,7 +8,7 @@ NextFiles is not affiliated with, endorsed by, or sponsored by Nextcloud GmbH or
 
 ## Current Status
 
-Initial Ubuntu Touch scaffold only. API, local cache, sync, and production account flow are not implemented yet.
+Shared Ubuntu Touch application shell is in place: hamburger navigation, account placeholder, settings, language selection, about page, Online Accounts/AppArmor declarations, icons, translation scaffold, and desktop dark debug support. Files API, local cache, sync, and production account authorization are not implemented yet.
 
 ## Authentication
 

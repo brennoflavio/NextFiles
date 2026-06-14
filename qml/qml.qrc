@@ -3,6 +3,7 @@
         <file>Main.qml</file>
         <file>pages/HomePage.qml</file>
         <file>pages/AccountSelectionPage.qml</file>
+        <file>pages/SettingsPage.qml</file>
         <file>pages/LanguageSelectionPage.qml</file>
         <file>pages/AboutPage.qml</file>
         <file>backend/AppController.qml</file>

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: nextfiles.cloudsite\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-14 12:01+0000\n"
+"POT-Creation-Date: 2026-06-14 17:41+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,78 +17,119 @@ msgstr ""
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: qml/pages/AboutPage.qml:4 qml/pages/HomePage.qml:4
+#: qml/pages/AboutPage.qml:12 qml/pages/HomePage.qml:188
 msgid "About"
 msgstr ""
 
-#: qml/pages/AboutPage.qml:5
+#: qml/pages/AboutPage.qml:53
+msgid "Version %1"
+msgstr ""
+
+#: qml/pages/AboutPage.qml:73
 msgid "License"
 msgstr ""
 
-#: qml/pages/AboutPage.qml:5
+#: qml/pages/AboutPage.qml:79
 msgid "This project is licensed under the MIT License."
 msgstr ""
 
-#: qml/pages/AboutPage.qml:5
+#: qml/pages/AboutPage.qml:92
 msgid ""
 "This project is not affiliated with, endorsed by, or sponsored by Nextcloud "
 "GmbH or the Nextcloud project. Nextcloud is a trademark of its respective "
 "owners."
 msgstr ""
 
-#: qml/pages/AboutPage.qml:5
-msgid "Version %1"
-msgstr ""
-
-#: qml/pages/AccountSelectionPage.qml:4 qml/pages/HomePage.qml:4
+#: qml/pages/AccountSelectionPage.qml:11 qml/pages/HomePage.qml:31
+#: qml/pages/HomePage.qml:161
 msgid "Account"
 msgstr ""
 
-#: qml/pages/AccountSelectionPage.qml:6
+#: qml/pages/AccountSelectionPage.qml:36
 msgid "Ubuntu Touch Online Accounts only"
 msgstr ""
 
-#: qml/pages/AccountSelectionPage.qml:7
+#: qml/pages/AccountSelectionPage.qml:42
 msgid ""
 "The production app will use an existing Nextcloud or ownCloud account "
 "configured in Ubuntu Touch System Settings > Accounts. In-app username/"
 "password login is intentionally excluded."
 msgstr ""
 
-#: qml/pages/AccountSelectionPage.qml:8
+#: qml/pages/AccountSelectionPage.qml:48
 msgid ""
 "Account discovery and authorization will follow the proven NextNotes/"
 "NextNews pattern, using runtime-only credentials and minimal AppArmor "
 "permissions."
 msgstr ""
 
-#: qml/pages/HomePage.qml:4 qml/pages/LanguageSelectionPage.qml:5
-msgid "Language"
+#: qml/pages/HomePage.qml:23
+msgid "Menu"
 msgstr ""
 
-#: qml/pages/HomePage.qml:11
+#: qml/pages/HomePage.qml:90
 msgid "Foundation status"
 msgstr ""
 
-#: qml/pages/HomePage.qml:13
+#: qml/pages/HomePage.qml:103
 msgid ""
 "This scaffold intentionally contains only the Ubuntu Touch project "
 "foundation. API, cache, sync, and editing behavior will be implemented after "
 "researching the Android reference app and the official Nextcloud APIs."
 msgstr ""
 
-#: qml/pages/LanguageSelectionPage.qml:5
-msgid "Built-in source language"
+#: qml/pages/HomePage.qml:154
+msgid "Nextcloud account"
 msgstr ""
 
-#: qml/pages/LanguageSelectionPage.qml:5
+#: qml/pages/HomePage.qml:169
+msgid "App"
+msgstr ""
+
+#: qml/pages/HomePage.qml:176 qml/pages/SettingsPage.qml:12
+msgid "Settings"
+msgstr ""
+
+#: qml/pages/HomePage.qml:182 qml/pages/LanguageSelectionPage.qml:18
+msgid "Language"
+msgstr ""
+
+#: qml/pages/LanguageSelectionPage.qml:12
 msgid "Default"
 msgstr ""
 
-#: qml/pages/LanguageSelectionPage.qml:5
+#: qml/pages/LanguageSelectionPage.qml:12
 msgid "Follow system language"
 msgstr ""
 
-#: qml/pages/LanguageSelectionPage.qml:5
+#: qml/pages/LanguageSelectionPage.qml:13
+msgid "Built-in source language"
+msgstr ""
+
+#: qml/pages/LanguageSelectionPage.qml:14
 msgid "Initial translation"
+msgstr ""
+
+#: qml/pages/LanguageSelectionPage.qml:38
+msgid ""
+"Choose the language this app should use. Restart the app after changing "
+"language."
+msgstr ""
+
+#: qml/pages/SettingsPage.qml:33
+msgid "Sync"
+msgstr ""
+
+#: qml/pages/SettingsPage.qml:38
+msgid "Sync while app is active"
+msgstr ""
+
+#: qml/pages/SettingsPage.qml:44
+msgid "Sync on startup"
+msgstr ""
+
+#: qml/pages/SettingsPage.qml:51
+msgid ""
+"These settings are placeholders until the app-specific API, cache, and sync "
+"controller are implemented."
 msgstr ""
