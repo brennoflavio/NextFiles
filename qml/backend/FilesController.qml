@@ -8,6 +8,7 @@ Item {
     property string accountAvatarUrl: accountSettings.avatarUrl || ""
     property var entries: []
     property string activeAccountKey: ""
+    property bool applyingAccountSelection: false
 
     Settings {
         id: accountSettings
@@ -19,10 +20,10 @@ Item {
         property string serverUrl: ""
         property string avatarUrl: ""
 
-        onAccountIdChanged: controller.handleAccountChanged()
-        onProviderIdChanged: controller.handleAccountChanged()
-        onServiceIdChanged: controller.handleAccountChanged()
-        onServerUrlChanged: controller.handleAccountChanged()
+        onAccountIdChanged: if (!controller.applyingAccountSelection) controller.handleAccountChanged()
+        onProviderIdChanged: if (!controller.applyingAccountSelection) controller.handleAccountChanged()
+        onServiceIdChanged: if (!controller.applyingAccountSelection) controller.handleAccountChanged()
+        onServerUrlChanged: if (!controller.applyingAccountSelection) controller.handleAccountChanged()
     }
 
     AccountSessionAdapter {
@@ -67,19 +68,26 @@ Item {
     }
 
     function applyAccountSelection(accountId, displayName, providerId, serviceId, serverUrl, avatarUrl) {
+        applyingAccountSelection = true
         accountSettings.accountId = accountId
         accountSettings.displayName = displayName || ""
         accountSettings.providerId = providerId || ""
         accountSettings.serviceId = serviceId || ""
         accountSettings.serverUrl = serverUrl || ""
         accountSettings.avatarUrl = avatarUrl || ""
-        session.setAccount(accountSettings.accountId, accountSettings.providerId, accountSettings.serviceId, accountSettings.serverUrl)
+        applyingAccountSelection = false
+
+        session.setAccount(accountId, providerId || "", serviceId || "", serverUrl || "")
         clearAccountData()
-        activeAccountKey = accountKey()
+        activeAccountKey = accountKeyFor(accountId, providerId, serviceId, serverUrl)
         refreshTimer.restart()
     }
 
     function handleAccountChanged() {
+        if (applyingAccountSelection) {
+            return
+        }
+
         var key = accountKey()
         if (key === activeAccountKey) {
             return
@@ -102,10 +110,14 @@ Item {
     }
 
     function accountKey() {
-        return String(accountSettings.accountId)
-            + "|" + String(accountSettings.providerId || "")
-            + "|" + String(accountSettings.serviceId || "")
-            + "|" + String(accountSettings.serverUrl || "")
+        return accountKeyFor(accountSettings.accountId, accountSettings.providerId, accountSettings.serviceId, accountSettings.serverUrl)
+    }
+
+    function accountKeyFor(accountId, providerId, serviceId, serverUrl) {
+        return String(accountId)
+            + "|" + String(providerId || "")
+            + "|" + String(serviceId || "")
+            + "|" + String(serverUrl || "")
     }
 
     function avatarUrl(serverUrl, userName) {
