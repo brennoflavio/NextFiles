@@ -12,7 +12,7 @@ Shared Ubuntu Touch application shell is in place: hamburger/search/avatar top b
 
 ## Authentication
 
-V1 will use Ubuntu Touch Online Accounts only. Users should add a Nextcloud or ownCloud account in Ubuntu Touch System Settings > Accounts, allow NextFiles for that account in the OS account settings, then select it in NextFiles. Once the account is allowed, the app verifies access automatically and keeps credentials only in memory.
+NextFiles will always use Ubuntu Touch Online Accounts only. Users should add a Nextcloud or ownCloud account in Ubuntu Touch System Settings > Accounts, allow NextFiles for that account in the OS account settings, then select it in NextFiles. Once the account is allowed, the app verifies access automatically and keeps credentials only in memory.
 
 ## Build
 
