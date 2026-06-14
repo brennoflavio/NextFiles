@@ -8,7 +8,7 @@ NextFiles is not affiliated with, endorsed by, or sponsored by Nextcloud GmbH or
 
 ## Current Status
 
-Shared Ubuntu Touch application shell is in place: hamburger navigation, settings, language selection, about page, Online Accounts/AppArmor declarations, icons, translation scaffold, desktop dark debug support, and desktop test-account support. The account page uses the same Online Accounts discovery/authorization pattern as NextNews, including automatic verification after account selection. A first read-only Files/WebDAV root listing proof of concept is implemented. Full file browsing, upload, cache, and sync are not implemented yet.
+Shared Ubuntu Touch application shell is in place: hamburger/search/avatar top bar, hamburger navigation, settings, language selection, about page, Online Accounts/AppArmor declarations, icons, translation scaffold, desktop dark debug support, and desktop test-account support. The account page uses the same Online Accounts discovery/authorization pattern as NextNews, including automatic verification after account selection. A first read-only Files/WebDAV root listing proof of concept is implemented. Full file browsing, upload, cache, and sync are not implemented yet.
 
 ## Authentication
 

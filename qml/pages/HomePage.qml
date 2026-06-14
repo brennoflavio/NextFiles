@@ -1,28 +1,147 @@
 import QtQuick 2.7
 import QtQuick.Layouts 1.3
 import Lomiri.Components 1.3
+import QtGraphicalEffects 1.0
+import Qt.labs.settings 1.0
 import "../backend"
 
 Page {
     id: page
     property var appController
     property bool drawerOpen: false
+    property string searchQuery: ""
+    property var filteredEntries: []
+    readonly property string accountInitial: accountSettings.displayName.length > 0
+        ? accountSettings.displayName.charAt(0).toUpperCase()
+        : "?"
+
+    Settings {
+        id: accountSettings
+        category: "account"
+        property string displayName: ""
+    }
 
     function openPage(url) {
         drawerOpen = false
         pageStack.push(Qt.resolvedUrl(url), {"appController": appController})
     }
 
-    header: PageHeader {
-        title: appController.appName
-        leadingActionBar.actions: [Action { text: i18n.tr("Menu"); iconName: "navigation-menu"; onTriggered: page.drawerOpen = true }]
-        trailingActionBar.actions: [
-            Action { text: i18n.tr("Account"); iconName: "account"; onTriggered: page.openPage("AccountSelectionPage.qml") },
-            Action { text: i18n.tr("Refresh"); iconName: "reload"; onTriggered: dataController.refresh() }
-        ]
+    function updateFilteredEntries() {
+        var query = String(searchQuery || "").toLowerCase()
+        var source = dataController.entries || []
+        if (query.length === 0) {
+            filteredEntries = source
+            return
+        }
+
+        var result = []
+        for (var i = 0; i < source.length; ++i) {
+            var entry = source[i]
+            var text = String(entry.title || "") + " " + String(entry.subtitle || "") + " " + String(entry.detail || "")
+            if (text.toLowerCase().indexOf(query) >= 0) {
+                result.push(entry)
+            }
+        }
+        filteredEntries = result
     }
 
-    FilesController { id: dataController }
+    onSearchQueryChanged: updateFilteredEntries()
+
+    header: PageHeader {
+        id: header
+        title: ""
+
+        contents: RowLayout {
+            anchors {
+                fill: parent
+                leftMargin: units.gu(1)
+                rightMargin: units.gu(1)
+            }
+            spacing: units.gu(0.75)
+
+            Button {
+                Layout.preferredWidth: units.gu(5)
+                Layout.preferredHeight: units.gu(5)
+                text: "\u2630"
+                onClicked: page.drawerOpen = true
+            }
+
+            TextField {
+                id: searchField
+                Layout.fillWidth: true
+                placeholderText: i18n.tr("Search")
+                text: page.searchQuery
+                onTextChanged: page.searchQuery = text
+            }
+
+            Button {
+                Layout.preferredWidth: units.gu(5)
+                Layout.preferredHeight: units.gu(5)
+                text: "\u2715"
+                visible: searchField.text.length > 0
+                onClicked: {
+                    searchField.text = ""
+                    page.searchQuery = ""
+                }
+            }
+
+            Button {
+                Layout.preferredWidth: units.gu(5)
+                Layout.preferredHeight: units.gu(5)
+                iconName: "reload"
+                onClicked: dataController.refresh()
+            }
+
+            Rectangle {
+                Layout.preferredWidth: units.gu(5)
+                Layout.preferredHeight: units.gu(5)
+                radius: units.gu(2.5)
+                color: "#2c7fb8"
+                border.width: 1
+                border.color: "#7a7a7a"
+
+                Image {
+                    id: accountAvatarSource
+                    anchors.fill: parent
+                    source: dataController.accountAvatarUrl
+                    fillMode: Image.PreserveAspectCrop
+                    visible: false
+                }
+
+                Rectangle {
+                    id: accountAvatarMask
+                    anchors.fill: parent
+                    radius: width / 2
+                    visible: false
+                }
+
+                OpacityMask {
+                    anchors.fill: parent
+                    source: accountAvatarSource
+                    maskSource: accountAvatarMask
+                    visible: accountAvatarSource.status === Image.Ready
+                }
+
+                Label {
+                    anchors.centerIn: parent
+                    text: page.accountInitial
+                    color: "white"
+                    font.bold: true
+                    visible: accountAvatarSource.status !== Image.Ready
+                }
+
+                MouseArea {
+                    anchors.fill: parent
+                    onClicked: page.openPage("AccountSelectionPage.qml")
+                }
+            }
+        }
+    }
+
+    FilesController {
+        id: dataController
+        onEntriesChanged: page.updateFilteredEntries()
+    }
 
     Flickable {
         anchors { fill: parent; topMargin: page.header.height }
@@ -54,7 +173,7 @@ Page {
             Label { Layout.fillWidth: true; text: i18n.tr("Root files"); font.bold: true }
 
             Repeater {
-                model: dataController.entries
+                model: page.filteredEntries
                 delegate: ListItem {
                     height: units.gu(7)
                     ColumnLayout {
@@ -66,7 +185,13 @@ Page {
                 }
             }
 
-            Label { Layout.fillWidth: true; visible: dataController.entries.length === 0 && !dataController.loading; text: appController.apiNote; wrapMode: Text.WordWrap; opacity: 0.72 }
+            Label {
+                Layout.fillWidth: true
+                visible: page.filteredEntries.length === 0 && !dataController.loading
+                text: page.searchQuery.length > 0 ? i18n.tr("No matching items") : appController.apiNote
+                wrapMode: Text.WordWrap
+                opacity: 0.72
+            }
         }
     }
 

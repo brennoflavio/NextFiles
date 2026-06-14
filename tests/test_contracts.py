@@ -50,4 +50,11 @@ class ProjectContractTests(unittest.TestCase):
         self.assertIn("PROPFIND", api)
         self.assertIn("<file>backend/FilesApiClient.qml</file>", qrc)
         self.assertIn("<file>backend/FilesController.qml</file>", qrc)
+    def test_home_top_bar_contract(self):
+        home = read_text("qml/pages/HomePage.qml")
+        self.assertIn("contents: RowLayout", home)
+        self.assertIn('placeholderText: i18n.tr("Search")', home)
+        self.assertIn('iconName: "reload"', home)
+        self.assertIn("OpacityMask", home)
+        self.assertIn("accountAvatarSource", home)
 if __name__ == "__main__": unittest.main()
