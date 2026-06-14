@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Aligned and hardened the Online Accounts flow with the rest of the Nextcloud suite: serialized verification, stale credential clearing on account switch, no normal diagnostic UI, and regression-test coverage.
+
 ## 0.0.1 - 2026-06-14
 
 - Initial Ubuntu Touch scaffold for NextFiles.
