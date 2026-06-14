@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: nextfiles.cloudsite\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-14 19:02+0000\n"
+"POT-Creation-Date: 2026-06-14 19:26+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -75,20 +75,24 @@ msgstr ""
 msgid "Folder"
 msgstr ""
 
-#: qml/backend/FilesController.qml:7
+#: qml/backend/FilesController.qml:7 qml/backend/FilesController.qml:87
 msgid "Select an account to load root Files/WebDAV entries."
 msgstr ""
 
-#: qml/backend/FilesController.qml:42
+#: qml/backend/FilesController.qml:49
 msgid "Loaded %1 item(s)."
 msgstr ""
 
-#: qml/backend/FilesController.qml:42
+#: qml/backend/FilesController.qml:49
 msgid "No items found."
 msgstr ""
 
-#: qml/backend/FilesController.qml:52 qml/pages/HomePage.qml:172
+#: qml/backend/FilesController.qml:64 qml/pages/HomePage.qml:172
 msgid "Loading..."
+msgstr ""
+
+#: qml/backend/FilesController.qml:86
+msgid "Account changed. Refreshing..."
 msgstr ""
 
 #: qml/pages/AboutPage.qml:12 qml/pages/HomePage.qml:218

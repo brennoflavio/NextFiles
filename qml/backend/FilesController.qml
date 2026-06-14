@@ -7,6 +7,7 @@ Item {
     property string statusText: i18n.tr("Select an account to load root Files/WebDAV entries.")
     property string accountAvatarUrl: accountSettings.avatarUrl || ""
     property var entries: []
+    property string activeAccountKey: ""
 
     Settings {
         id: accountSettings
@@ -17,6 +18,11 @@ Item {
         property string serviceId: ""
         property string serverUrl: ""
         property string avatarUrl: ""
+
+        onAccountIdChanged: controller.handleAccountChanged()
+        onProviderIdChanged: controller.handleAccountChanged()
+        onServiceIdChanged: controller.handleAccountChanged()
+        onServerUrlChanged: controller.handleAccountChanged()
     }
 
     AccountSessionAdapter {
@@ -26,6 +32,7 @@ Item {
             if (controller.accountAvatarUrl.length > 0) {
                 accountSettings.avatarUrl = controller.accountAvatarUrl
             }
+            controller.activeAccountKey = controller.accountKey()
             api.loadRoot(serverUrl, userName, secret)
         }
         onFailed: {
@@ -48,9 +55,43 @@ Item {
     }
 
     function refresh() {
+        var key = accountKey()
+        if (key !== activeAccountKey) {
+            clearAccountData()
+            activeAccountKey = key
+        }
         loading = true
         statusText = i18n.tr("Loading...")
         session.authenticate()
+    }
+
+    function handleAccountChanged() {
+        var key = accountKey()
+        if (key === activeAccountKey) {
+            return
+        }
+
+        clearAccountData()
+        activeAccountKey = key
+        if (accountSettings.accountId > 0 && accountSettings.serviceId.length > 0 && accountSettings.serverUrl.length > 0) {
+            refreshTimer.restart()
+        }
+    }
+
+    function clearAccountData() {
+        entries = []
+        accountAvatarUrl = accountSettings.avatarUrl || ""
+        loading = false
+        statusText = accountSettings.accountId > 0
+            ? i18n.tr("Account changed. Refreshing...")
+            : i18n.tr("Select an account to load root Files/WebDAV entries.")
+    }
+
+    function accountKey() {
+        return String(accountSettings.accountId)
+            + "|" + String(accountSettings.providerId || "")
+            + "|" + String(accountSettings.serviceId || "")
+            + "|" + String(accountSettings.serverUrl || "")
     }
 
     function avatarUrl(serverUrl, userName) {
@@ -58,5 +99,15 @@ Item {
         return String(serverUrl).replace(/\/+$/, "") + "/index.php/avatar/" + encodeURIComponent(userName) + "/64"
     }
 
-    Component.onCompleted: refresh()
+    Timer {
+        id: refreshTimer
+        interval: 150
+        repeat: false
+        onTriggered: controller.refresh()
+    }
+
+    Component.onCompleted: {
+        activeAccountKey = accountKey()
+        refresh()
+    }
 }

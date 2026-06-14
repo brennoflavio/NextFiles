@@ -54,6 +54,11 @@ class ProjectContractTests(unittest.TestCase):
         self.assertIn("NEXTNEWS_TEST_SERVER", script)
         self.assertIn("/remote.php/dav/files/", api)
         self.assertIn("PROPFIND", api)
+        controller = read_text("qml/backend/FilesController.qml")
+        self.assertIn("function handleAccountChanged()", controller)
+        self.assertIn("function clearAccountData()", controller)
+        self.assertIn("function accountKey()", controller)
+        self.assertIn("onAccountIdChanged: controller.handleAccountChanged()", controller)
         self.assertIn("<file>backend/FilesApiClient.qml</file>", qrc)
         self.assertIn("<file>backend/FilesController.qml</file>", qrc)
     def test_home_top_bar_contract(self):
