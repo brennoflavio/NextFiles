@@ -1,6 +1,7 @@
 import QtQuick 2.7
 import QtQuick.Layouts 1.3
 import Lomiri.Components 1.3
+import Lomiri.Components.Popups 1.3
 import QtGraphicalEffects 1.0
 import Qt.labs.settings 1.0
 import "../backend"
@@ -46,6 +47,34 @@ Page {
     }
 
     onSearchQueryChanged: updateFilteredEntries()
+
+    function statusIconKind() {
+        if (dataController.loading) {
+            return "syncing"
+        }
+        if (dataController.syncStateText === i18n.tr("Up to date")) {
+            return "synced"
+        }
+        return "warning"
+    }
+
+    function statusAccentColor() {
+        if (dataController.loading) {
+            return "#2c7fb8"
+        }
+        return dataController.syncStateColor
+    }
+
+    function statusDetailsText() {
+        var parts = []
+        if (dataController.statusText.length > 0) {
+            parts.push(dataController.statusText)
+        }
+        if (dataController.syncStateText.length > 0) {
+            parts.push(i18n.tr("Sync: %1").arg(dataController.syncStateText))
+        }
+        return parts.length > 0 ? parts.join("\n") : i18n.tr("No status message.")
+    }
 
     header: PageHeader {
         id: header
@@ -96,6 +125,98 @@ Page {
                 Layout.preferredWidth: units.gu(5)
                 Layout.preferredHeight: units.gu(5)
                 radius: units.gu(2.5)
+                color: "transparent"
+                border.width: 2
+                border.color: page.statusAccentColor()
+
+                Item {
+                    id: statusIcon
+                    anchors.centerIn: parent
+                    width: units.gu(2.8)
+                    height: units.gu(2.8)
+
+                    RotationAnimation on rotation {
+                        from: 0
+                        to: 360
+                        duration: 900
+                        loops: Animation.Infinite
+                        running: dataController.loading
+                    }
+
+                    Connections {
+                        target: dataController
+                        onLoadingChanged: {
+                            if (!dataController.loading) {
+                                statusIcon.rotation = 0
+                            }
+                        }
+                    }
+
+                    Canvas {
+                        id: statusCanvas
+                        anchors.fill: parent
+                        property string paintColor: page.statusAccentColor()
+                        onPaintColorChanged: requestPaint()
+                        onPaint: {
+                            var ctx = getContext("2d")
+                            var w = width
+                            var h = height
+                            var s = Math.min(w, h)
+                            ctx.clearRect(0, 0, w, h)
+                            ctx.strokeStyle = paintColor
+                            ctx.fillStyle = paintColor
+                            ctx.lineWidth = Math.max(2.4, s * 0.13)
+                            ctx.lineCap = "round"
+                            ctx.lineJoin = "round"
+
+                            if (page.statusIconKind() === "syncing") {
+                                ctx.beginPath()
+                                ctx.arc(w / 2, h / 2, s * 0.35, Math.PI * 0.15, Math.PI * 1.55, false)
+                                ctx.stroke()
+                                ctx.beginPath()
+                                ctx.moveTo(w * 0.77, h * 0.30)
+                                ctx.lineTo(w * 0.82, h * 0.52)
+                                ctx.lineTo(w * 0.62, h * 0.45)
+                                ctx.stroke()
+                            } else if (page.statusIconKind() === "synced") {
+                                ctx.beginPath()
+                                ctx.moveTo(w * 0.22, h * 0.54)
+                                ctx.lineTo(w * 0.42, h * 0.72)
+                                ctx.lineTo(w * 0.78, h * 0.28)
+                                ctx.stroke()
+                            } else {
+                                ctx.beginPath()
+                                ctx.arc(w / 2, h / 2, s * 0.36, 0, Math.PI * 2, false)
+                                ctx.stroke()
+                                ctx.beginPath()
+                                ctx.moveTo(w / 2, h * 0.26)
+                                ctx.lineTo(w / 2, h * 0.58)
+                                ctx.stroke()
+                                ctx.beginPath()
+                                ctx.arc(w / 2, h * 0.75, s * 0.035, 0, Math.PI * 2, false)
+                                ctx.fill()
+                            }
+                        }
+
+                        Connections {
+                            target: dataController
+                            onLoadingChanged: statusCanvas.requestPaint()
+                            onSyncStateTextChanged: statusCanvas.requestPaint()
+                            onSyncStateColorChanged: statusCanvas.requestPaint()
+                        }
+                    }
+                }
+
+                MouseArea {
+                    anchors.fill: parent
+                    onClicked: PopupUtils.open(statusDetailsDialog)
+                }
+            }
+
+            Rectangle {
+                Layout.preferredWidth: units.gu(5)
+                Layout.preferredHeight: units.gu(5)
+                radius: units.gu(2.5)
                 color: "#2c7fb8"
                 border.width: 1
                 border.color: "#7a7a7a"
@@ -138,6 +259,30 @@ Page {
         }
     }
 
+    Component {
+        id: statusDetailsDialog
+
+        Dialog {
+            id: dialog
+            title: i18n.tr("Sync status")
+            text: page.statusDetailsText()
+
+            Button {
+                text: i18n.tr("Refresh")
+                enabled: !dataController.loading
+                onClicked: {
+                    PopupUtils.close(dialog)
+                    dataController.refresh()
+                }
+            }
+
+            Button {
+                text: i18n.tr("Close")
+                onClicked: PopupUtils.close(dialog)
+            }
+        }
+    }
+
     FilesController {
         id: dataController
         onEntriesChanged: page.updateFilteredEntries()
@@ -172,9 +317,6 @@ Page {
             }
 
             Rectangle { Layout.fillWidth: true; height: 1; color: theme.palette.normal.base }
-            Label { Layout.fillWidth: true; text: i18n.tr("Status"); font.bold: true }
-            Label { Layout.fillWidth: true; text: dataController.statusText; wrapMode: Text.WordWrap; opacity: 0.82 }
-            Button { Layout.fillWidth: true; text: dataController.loading ? i18n.tr("Loading...") : i18n.tr("Refresh"); enabled: !dataController.loading; onClicked: dataController.refresh() }
             Label { Layout.fillWidth: true; text: i18n.tr("Root files"); font.bold: true }
 
             Repeater {

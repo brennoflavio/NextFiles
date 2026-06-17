@@ -5,6 +5,8 @@ Item {
     id: controller
     property bool loading: false
     property string statusText: i18n.tr("Select an account to load root Files/WebDAV entries.")
+    property string syncStateText: i18n.tr("No account")
+    property string syncStateColor: "#b37a2a"
     property string accountAvatarUrl: accountSettings.avatarUrl || ""
     property var entries: []
     property string activeAccountKey: ""
@@ -39,6 +41,8 @@ Item {
         onFailed: {
             controller.loading = false
             controller.statusText = message
+            controller.syncStateText = i18n.tr("Authentication failed")
+            controller.syncStateColor = "#b37a2a"
         }
     }
 
@@ -48,10 +52,14 @@ Item {
             controller.entries = entries
             controller.loading = false
             controller.statusText = entries.length > 0 ? i18n.tr("Loaded %1 item(s).").arg(entries.length) : i18n.tr("No items found.")
+            controller.syncStateText = i18n.tr("Up to date")
+            controller.syncStateColor = "#5a8f3c"
         }
         onFailed: {
             controller.loading = false
             controller.statusText = message
+            controller.syncStateText = i18n.tr("Sync failed")
+            controller.syncStateColor = "#b37a2a"
         }
     }
 
@@ -64,6 +72,8 @@ Item {
         }
         loading = true
         statusText = i18n.tr("Loading...")
+        syncStateText = i18n.tr("Syncing")
+        syncStateColor = "#2c7fb8"
         session.authenticate()
     }
 
@@ -107,6 +117,10 @@ Item {
         statusText = accountSettings.accountId > 0
             ? i18n.tr("Account changed. Refreshing...")
             : i18n.tr("Select an account to load root Files/WebDAV entries.")
+        syncStateText = accountSettings.accountId > 0
+            ? i18n.tr("Refreshing")
+            : i18n.tr("No account")
+        syncStateColor = "#b37a2a"
     }
 
     function accountKey() {

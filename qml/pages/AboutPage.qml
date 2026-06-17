@@ -6,7 +6,7 @@ Page {
     id: page
 
     property var appController
-    readonly property string appVersion: "0.0.3"
+    readonly property string appVersion: "0.0.4"
 
     header: PageHeader {
         title: i18n.tr("About")

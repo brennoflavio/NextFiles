@@ -8,7 +8,7 @@ class ProjectContractTests(unittest.TestCase):
         manifest = json.loads(read_text("manifest.json.in"))
         self.assertEqual(manifest["name"], "nextfiles.cloudsite")
         self.assertEqual(manifest["title"], "NextFiles")
-        self.assertEqual(manifest["version"], "0.0.3")
+        self.assertEqual(manifest["version"], "0.0.4")
         self.assertEqual(manifest["architecture"], "$ENV{ARCH}")
         self.assertEqual(manifest["framework"], "$ENV{CLICK_FRAMEWORK}")
         self.assertIn("nextfiles", manifest["hooks"])
@@ -26,7 +26,7 @@ class ProjectContractTests(unittest.TestCase):
         for path in ["qml/Main.qml", "qml/pages/HomePage.qml", "qml/pages/AccountSelectionPage.qml", "qml/pages/SettingsPage.qml", "qml/pages/LanguageSelectionPage.qml", "qml/pages/AboutPage.qml", "qml/backend/AuthCore.js", "qml/backend/AccountSessionAdapter.qml", "qml/backend/FilesApiClient.qml", "qml/backend/FilesController.qml", "scripts/desktop-test.sh", "assets/logo.svg", "assets/openstore-banner.svg", "README.md", "CHANGELOG.md", "LICENSE"]:
             self.assertTrue((ROOT / path).exists(), path)
         self.assertIn("AndroidNextcloudFilesReference", read_text("README.md"))
-        self.assertIn('appVersion: "0.0.3"', read_text("qml/pages/AboutPage.qml"))
+        self.assertIn('appVersion: "0.0.4"', read_text("qml/pages/AboutPage.qml"))
         self.assertIn('Version %1', read_text("qml/pages/AboutPage.qml"))
     def test_online_accounts_flow_contract(self):
         account_page = read_text("qml/pages/AccountSelectionPage.qml")
@@ -83,6 +83,8 @@ class ProjectContractTests(unittest.TestCase):
         self.assertIn("function clearAccountData()", controller)
         self.assertIn("function accountKey()", controller)
         self.assertIn("onAccountIdChanged: if (!controller.applyingAccountSelection) controller.handleAccountChanged()", controller)
+        self.assertIn("property string syncStateText", controller)
+        self.assertIn("property string syncStateColor", controller)
         self.assertIn("<file>backend/FilesApiClient.qml</file>", qrc)
         self.assertIn("<file>backend/FilesController.qml</file>", qrc)
     def test_home_top_bar_contract(self):
@@ -90,6 +92,11 @@ class ProjectContractTests(unittest.TestCase):
         self.assertIn("contents: RowLayout", home)
         self.assertIn('placeholderText: i18n.tr("Search")', home)
         self.assertIn('iconName: "reload"', home)
+        self.assertIn("statusDetailsDialog", home)
+        self.assertIn("function statusIconKind()", home)
+        self.assertIn("function statusAccentColor()", home)
+        self.assertIn("function statusDetailsText()", home)
+        self.assertIn('i18n.tr("Sync status")', home)
         self.assertIn("OpacityMask", home)
         self.assertIn("accountAvatarSource", home)
 if __name__ == "__main__": unittest.main()
