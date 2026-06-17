@@ -317,24 +317,71 @@ Page {
             }
 
             Rectangle { Layout.fillWidth: true; height: 1; color: theme.palette.normal.base }
-            Label { Layout.fillWidth: true; text: i18n.tr("Root files"); font.bold: true }
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: units.gu(1)
+                Button {
+                    Layout.preferredWidth: units.gu(5)
+                    Layout.preferredHeight: units.gu(4)
+                    text: "\u2039"
+                    visible: dataController.currentPath.length > 0
+                    onClicked: dataController.goUp()
+                }
+                Label {
+                    Layout.fillWidth: true
+                    text: dataController.titleText
+                    font.bold: true
+                    elide: Text.ElideRight
+                }
+            }
 
             Repeater {
                 model: page.filteredEntries
                 delegate: ListItem {
                     height: units.gu(7)
-                    ColumnLayout {
+                    Rectangle {
+                        anchors { fill: parent; margins: units.gu(0.35) }
+                        radius: units.gu(0.7)
+                        color: theme.palette.normal.background
+                        border.width: 1
+                        border.color: theme.palette.normal.base
+                    }
+                    RowLayout {
                         anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter; margins: units.gu(1) }
-                        spacing: units.gu(0.2)
-                        Label { Layout.fillWidth: true; text: modelData.title || i18n.tr("Untitled"); font.bold: true; elide: Text.ElideRight }
-                        Label { Layout.fillWidth: true; text: [modelData.subtitle || "", modelData.detail || ""].filter(function(v) { return String(v).length > 0 }).join(" - "); textSize: Label.Small; opacity: 0.72; elide: Text.ElideRight }
+                        spacing: units.gu(1)
+                        Label {
+                            Layout.preferredWidth: units.gu(3)
+                            text: modelData.isFolder ? "\u25b8" : "\u2022"
+                            font.bold: true
+                            horizontalAlignment: Text.AlignHCenter
+                            opacity: modelData.isFolder ? 0.95 : 0.55
+                        }
+                        ColumnLayout {
+                            Layout.fillWidth: true
+                            spacing: units.gu(0.2)
+                            Label { Layout.fillWidth: true; text: modelData.title || i18n.tr("Untitled"); font.bold: true; elide: Text.ElideRight }
+                            Label { Layout.fillWidth: true; text: [modelData.subtitle || "", modelData.detail || "", modelData.modified || ""].filter(function(v) { return String(v).length > 0 }).join(" - "); textSize: Label.Small; opacity: 0.72; elide: Text.ElideRight }
+                        }
+                    }
+                    MouseArea {
+                        anchors.fill: parent
+                        enabled: modelData.isFolder
+                        onClicked: dataController.openFolder(modelData.path)
                     }
                 }
             }
 
             Label {
                 Layout.fillWidth: true
-                visible: page.filteredEntries.length === 0 && !dataController.loading
+                visible: page.filteredEntries.length === 0 && dataController.currentPath.length > 0 && !dataController.loading && page.searchQuery.length === 0
+                text: i18n.tr("This folder is empty.")
+                wrapMode: Text.WordWrap
+                opacity: 0.72
+            }
+
+            Label {
+                Layout.fillWidth: true
+                visible: page.filteredEntries.length === 0 && !dataController.loading && (page.searchQuery.length > 0 || dataController.currentPath.length === 0)
                 text: page.searchQuery.length > 0 ? i18n.tr("No matching items") : appController.apiNote
                 wrapMode: Text.WordWrap
                 opacity: 0.72

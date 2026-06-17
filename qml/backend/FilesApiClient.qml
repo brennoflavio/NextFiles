@@ -3,17 +3,22 @@ import "AuthCore.js" as AuthCore
 
 Item {
     id: api
-    signal loaded(var entries)
+    signal loaded(string path, var entries)
     signal failed(string message)
 
     function loadRoot(serverUrl, userName, secret) {
+        loadPath(serverUrl, userName, secret, "")
+    }
+
+    function loadPath(serverUrl, userName, secret, path) {
         var base = AuthCore.normalizeServerUrl(serverUrl)
         if (base.length === 0 || userName.length === 0 || secret.length === 0) {
             failed(i18n.tr("Account credentials are incomplete."))
             return
         }
-        var url = base + "/remote.php/dav/files/" + encodeURIComponent(userName) + "/"
-        console.log("NextFiles FilesApi PROPFIND root serverUrlConfigured=" + AuthCore.hasValue(base))
+        var cleanPath = normalizePath(path)
+        var url = base + "/remote.php/dav/files/" + encodeURIComponent(userName) + encodePath(cleanPath)
+        console.log("NextFiles FilesApi PROPFIND path serverUrlConfigured=" + AuthCore.hasValue(base) + " pathLength=" + cleanPath.length)
         var xhr = new XMLHttpRequest()
         xhr.open("PROPFIND", url)
         xhr.timeout = 15000
@@ -23,39 +28,89 @@ Item {
         xhr.onreadystatechange = function() {
             if (xhr.readyState !== XMLHttpRequest.DONE) return
             if (xhr.status < 200 || xhr.status >= 300) {
-                console.log("NextFiles FilesApi PROPFIND root failed httpStatus=" + xhr.status)
+                console.log("NextFiles FilesApi PROPFIND path failed httpStatus=" + xhr.status)
                 failed(i18n.tr("Files request failed with HTTP %1.").arg(xhr.status))
                 return
             }
-            var entries = parseDavEntries(xhr.responseText, userName)
-            console.log("NextFiles FilesApi PROPFIND root success entries=" + entries.length)
-            loaded(entries)
+            var entries = parseDavEntries(xhr.responseText, userName, cleanPath)
+            console.log("NextFiles FilesApi PROPFIND path success entries=" + entries.length)
+            loaded(cleanPath, entries)
         }
         xhr.onerror = function() {
-            console.log("NextFiles FilesApi PROPFIND root network error")
+            console.log("NextFiles FilesApi PROPFIND path network error")
             failed(i18n.tr("Files request failed because the network request could not be completed."))
         }
         xhr.ontimeout = function() {
-            console.log("NextFiles FilesApi PROPFIND root timeout")
+            console.log("NextFiles FilesApi PROPFIND path timeout")
             failed(i18n.tr("Files request timed out."))
         }
         xhr.send("<?xml version=\"1.0\"?><d:propfind xmlns:d=\"DAV:\"><d:prop><d:displayname/><d:getcontentlength/><d:getlastmodified/><d:resourcetype/></d:prop></d:propfind>")
     }
 
-    function parseDavEntries(xml, userName) {
+    function parseDavEntries(xml, userName, currentPath) {
         var entries = []
         var responseRe = /<[^:>]*:?response[\s\S]*?<\/[^:>]*:?response>/g
         var matches = String(xml || "").match(responseRe) || []
+        var current = normalizePath(currentPath)
         for (var i = 0; i < matches.length; ++i) {
             var block = matches[i]
             var href = textOf(block, "href")
             var name = decodeName(textOf(block, "displayname"))
-            if (!name || href.replace(/\/+$/, "").match(new RegExp("/files/" + escapeRegExp(userName) + "$"))) {
+            var path = pathFromHref(href, userName)
+            if (!name || normalizePath(path) === current) {
                 continue
             }
-            entries.push({"title": name, "subtitle": block.indexOf("collection") >= 0 ? i18n.tr("Folder") : i18n.tr("File"), "detail": textOf(block, "getlastmodified")})
+            var isFolder = block.indexOf("collection") >= 0
+            entries.push({
+                "title": name,
+                "subtitle": isFolder ? i18n.tr("Folder") : i18n.tr("File"),
+                "detail": isFolder ? "" : formatSize(textOf(block, "getcontentlength")),
+                "modified": textOf(block, "getlastmodified"),
+                "path": normalizePath(path),
+                "isFolder": isFolder
+            })
         }
+        entries.sort(function(a, b) {
+            if (a.isFolder !== b.isFolder) return a.isFolder ? -1 : 1
+            return String(a.title || "").toLowerCase().localeCompare(String(b.title || "").toLowerCase())
+        })
         return entries
+    }
+
+    function normalizePath(path) {
+        var value = String(path || "")
+        value = value.replace(/^\/+/, "").replace(/\/+$/, "")
+        return value.length > 0 ? value + "/" : ""
+    }
+
+    function encodePath(path) {
+        var clean = normalizePath(path)
+        if (clean.length === 0) return "/"
+        var parts = clean.replace(/\/+$/, "").split("/")
+        var encoded = []
+        for (var i = 0; i < parts.length; ++i) encoded.push(encodeURIComponent(parts[i]))
+        return "/" + encoded.join("/") + "/"
+    }
+
+    function pathFromHref(href, userName) {
+        var marker = "/remote.php/dav/files/" + encodeURIComponent(userName) + "/"
+        var value = String(href || "")
+        var index = value.indexOf(marker)
+        if (index < 0) return ""
+        var rawPath = value.substring(index + marker.length)
+        try {
+            return decodeURIComponent(rawPath)
+        } catch (e) {
+            return rawPath
+        }
+    }
+
+    function formatSize(value) {
+        var bytes = parseInt(value || "0", 10)
+        if (!bytes) return ""
+        if (bytes < 1024) return i18n.tr("%1 B").arg(bytes)
+        if (bytes < 1024 * 1024) return i18n.tr("%1 KB").arg(Math.round(bytes / 1024))
+        return i18n.tr("%1 MB").arg(Math.round(bytes / 1024 / 1024))
     }
 
     function escapeRegExp(value) { return String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") }

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: nextfiles.cloudsite\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-17 19:52+0000\n"
+"POT-Creation-Date: 2026-06-17 20:04+0000\n"
 "Language: sv\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
@@ -15,11 +15,11 @@ msgstr ""
 
 #: qml/backend/AccountSessionAdapter.qml:97
 msgid "Authentication failed: %1"
-msgstr ""
+msgstr "Autentisering misslyckades: %1"
 
 #: qml/backend/AccountSessionAdapter.qml:105
 msgid "Desktop test credentials are incomplete."
-msgstr ""
+msgstr "Testuppgifterna för desktop är ofullständiga."
 
 #: qml/backend/AccountSessionAdapter.qml:125
 msgid ""
@@ -28,7 +28,7 @@ msgstr ""
 
 #: qml/backend/AccountSessionAdapter.qml:131
 msgid "No server URL configured. Open Account and authorize the OS account."
-msgstr ""
+msgstr "Ingen serveradress är konfigurerad. Öppna Konto och auktorisera OS-kontot."
 
 #: qml/backend/AccountSessionAdapter.qml:156
 #, fuzzy
@@ -41,77 +41,94 @@ msgid ""
 "account again."
 msgstr ""
 
-#: qml/backend/FilesApiClient.qml:12
+#: qml/backend/FilesApiClient.qml:16
 msgid "Account credentials are incomplete."
-msgstr ""
+msgstr "Kontouppgifterna är ofullständiga."
 
-#: qml/backend/FilesApiClient.qml:27
+#: qml/backend/FilesApiClient.qml:32
 msgid "Files request failed with HTTP %1."
-msgstr ""
+msgstr "Filbegäran misslyckades med HTTP %1."
 
-#: qml/backend/FilesApiClient.qml:36
+#: qml/backend/FilesApiClient.qml:41
 msgid ""
 "Files request failed because the network request could not be completed."
 msgstr ""
 
-#: qml/backend/FilesApiClient.qml:40
+#: qml/backend/FilesApiClient.qml:45
 msgid "Files request timed out."
-msgstr ""
+msgstr "Filbegäran tog för lång tid."
 
-#: qml/backend/FilesApiClient.qml:56
+#: qml/backend/FilesApiClient.qml:66
 msgid "File"
-msgstr ""
+msgstr "Fil"
 
-#: qml/backend/FilesApiClient.qml:56
+#: qml/backend/FilesApiClient.qml:66
 msgid "Folder"
-msgstr ""
+msgstr "Mapp"
 
-#: qml/backend/FilesController.qml:7 qml/backend/FilesController.qml:119
+#: qml/backend/FilesApiClient.qml:111
+msgid "%1 B"
+msgstr "%1 B"
+
+#: qml/backend/FilesApiClient.qml:112
+msgid "%1 KB"
+msgstr "%1 KB"
+
+#: qml/backend/FilesApiClient.qml:113
+msgid "%1 MB"
+msgstr "%1 MB"
+
+#: qml/backend/FilesController.qml:7 qml/backend/FilesController.qml:140
 msgid "Select an account to load root Files/WebDAV entries."
-msgstr ""
+msgstr "Välj ett konto för att ladda filer via WebDAV."
 
-#: qml/backend/FilesController.qml:8 qml/backend/FilesController.qml:122
+#: qml/backend/FilesController.qml:8 qml/backend/FilesController.qml:143
 #, fuzzy
 msgid "No account"
 msgstr "Inget konto"
 
-#: qml/backend/FilesController.qml:44
+#: qml/backend/FilesController.qml:13 qml/backend/FilesController.qml:56
+#: qml/backend/FilesController.qml:135
+msgid "Files"
+msgstr "Filer"
+
+#: qml/backend/FilesController.qml:46
 msgid "Authentication failed"
 msgstr "Autentisering misslyckades"
 
-#: qml/backend/FilesController.qml:54
+#: qml/backend/FilesController.qml:58
 msgid "Loaded %1 item(s)."
-msgstr ""
+msgstr "Laddade %1 objekt."
 
-#: qml/backend/FilesController.qml:54
+#: qml/backend/FilesController.qml:58
 msgid "No items found."
-msgstr ""
+msgstr "Inga objekt hittades."
 
-#: qml/backend/FilesController.qml:55 qml/pages/HomePage.qml:55
+#: qml/backend/FilesController.qml:59 qml/pages/HomePage.qml:55
 msgid "Up to date"
 msgstr "Uppdaterad"
 
-#: qml/backend/FilesController.qml:61
+#: qml/backend/FilesController.qml:65
 msgid "Sync failed"
 msgstr "Synkronisering misslyckades"
 
-#: qml/backend/FilesController.qml:74
+#: qml/backend/FilesController.qml:78
 msgid "Loading..."
-msgstr ""
+msgstr "Laddar..."
 
-#: qml/backend/FilesController.qml:75
+#: qml/backend/FilesController.qml:79
 msgid "Syncing"
 msgstr "Synkroniserar"
 
-#: qml/backend/FilesController.qml:118
+#: qml/backend/FilesController.qml:139
 msgid "Account changed. Refreshing..."
-msgstr ""
+msgstr "Kontot ändrades. Uppdaterar..."
 
-#: qml/backend/FilesController.qml:121
+#: qml/backend/FilesController.qml:142
 msgid "Refreshing"
 msgstr "Uppdaterar"
 
-#: qml/pages/AboutPage.qml:12 qml/pages/HomePage.qml:365
+#: qml/pages/AboutPage.qml:12 qml/pages/HomePage.qml:412
 msgid "About"
 msgstr "Om"
 
@@ -125,7 +142,7 @@ msgstr "Licens"
 
 #: qml/pages/AboutPage.qml:80
 msgid "This project is licensed under the MIT License."
-msgstr ""
+msgstr "Det här projektet är licensierat under MIT-licensen."
 
 #: qml/pages/AboutPage.qml:93
 msgid ""
@@ -136,7 +153,7 @@ msgstr ""
 
 #: qml/pages/AccountSelectionPage.qml:30
 msgid "Select an account and authorize it for NextFiles."
-msgstr ""
+msgstr "Välj ett konto och auktorisera det för NextFiles."
 
 #: qml/pages/AccountSelectionPage.qml:37
 #, fuzzy
@@ -164,24 +181,24 @@ msgstr ""
 
 #: qml/pages/AccountSelectionPage.qml:141
 msgid "System account authorization completed. Verifying access..."
-msgstr ""
+msgstr "Systemkontots auktorisering är klar. Verifierar åtkomst..."
 
 #: qml/pages/AccountSelectionPage.qml:144
 msgid ""
 "System account authorization was cancelled or did not return an account."
 msgstr ""
 
-#: qml/pages/AccountSelectionPage.qml:201 qml/pages/HomePage.qml:360
+#: qml/pages/AccountSelectionPage.qml:201 qml/pages/HomePage.qml:407
 msgid "Account"
 msgstr "Konto"
 
 #: qml/pages/AccountSelectionPage.qml:268
 msgid "Server address"
-msgstr ""
+msgstr "Serveradress"
 
 #: qml/pages/AccountSelectionPage.qml:276
 msgid "https://cloud.example.com"
-msgstr ""
+msgstr "https://cloud.example.com"
 
 #: qml/pages/AccountSelectionPage.qml:285
 msgid ""
@@ -191,7 +208,7 @@ msgstr ""
 
 #: qml/pages/AccountSelectionPage.qml:293
 msgid "Available accounts"
-msgstr ""
+msgstr "Tillgängliga konton"
 
 #: qml/pages/AccountSelectionPage.qml:319
 msgid "No Nextcloud account found"
@@ -227,20 +244,20 @@ msgstr "Verifierar konto..."
 
 #: qml/pages/AccountSelectionPage.qml:507
 msgid "Selected %1. Verifying authorization..."
-msgstr ""
+msgstr "Valde %1. Verifierar auktorisering..."
 
 #: qml/pages/AccountSelectionPage.qml:564
 msgid "Saved account selected. Verify again if needed."
-msgstr ""
+msgstr "Sparat konto valt. Verifiera igen vid behov."
 
 #: qml/pages/AccountSelectionPage.qml:682
 #: qml/pages/AccountSelectionPage.qml:695
 msgid "Select an account first."
-msgstr ""
+msgstr "Välj ett konto först."
 
 #: qml/pages/AccountSelectionPage.qml:700
 msgid "Verifying Online Accounts authorization..."
-msgstr ""
+msgstr "Verifierar Online Accounts-auktorisering..."
 
 #: qml/pages/AccountSelectionPage.qml:719
 msgid ""
@@ -271,7 +288,7 @@ msgstr "Konto"
 
 #: qml/pages/AccountSelectionPage.qml:778
 msgid "server URL missing"
-msgstr ""
+msgstr "serveradress saknas"
 
 #: qml/pages/AccountSelectionPage.qml:790
 #: qml/pages/AccountSelectionPage.qml:818
@@ -281,7 +298,7 @@ msgstr "Nextcloud-konto hittat"
 
 #: qml/pages/AccountSelectionPage.qml:801
 msgid "The selected Ubuntu Touch account did not expose a server address."
-msgstr ""
+msgstr "Det valda Ubuntu Touch-kontot exponerade ingen serveradress."
 
 #: qml/pages/HomePage.qml:74
 msgid "Sync: %1"
@@ -293,7 +310,7 @@ msgstr "Inget statusmeddelande."
 
 #: qml/pages/HomePage.qml:101
 msgid "Search"
-msgstr ""
+msgstr "Sök"
 
 #: qml/pages/HomePage.qml:267
 msgid "Sync status"
@@ -301,38 +318,38 @@ msgstr "Synkstatus"
 
 #: qml/pages/HomePage.qml:271
 msgid "Refresh"
-msgstr ""
+msgstr "Uppdatera"
 
 #: qml/pages/HomePage.qml:280
 msgid "Close"
 msgstr "Stäng"
 
-#: qml/pages/HomePage.qml:320
-msgid "Root files"
-msgstr ""
-
-#: qml/pages/HomePage.qml:329
+#: qml/pages/HomePage.qml:362
 msgid "Untitled"
-msgstr ""
+msgstr "Namnlös"
 
-#: qml/pages/HomePage.qml:338
+#: qml/pages/HomePage.qml:377
+msgid "This folder is empty."
+msgstr "Den här mappen är tom."
+
+#: qml/pages/HomePage.qml:385
 msgid "No matching items"
-msgstr ""
+msgstr "Inga matchande objekt"
 
-#: qml/pages/HomePage.qml:359
+#: qml/pages/HomePage.qml:406
 #, fuzzy
 msgid "Nextcloud account"
 msgstr "Inget Nextcloud-konto hittades"
 
-#: qml/pages/HomePage.qml:362
+#: qml/pages/HomePage.qml:409
 msgid "App"
-msgstr ""
+msgstr "App"
 
-#: qml/pages/HomePage.qml:363 qml/pages/SettingsPage.qml:12
+#: qml/pages/HomePage.qml:410 qml/pages/SettingsPage.qml:12
 msgid "Settings"
-msgstr ""
+msgstr "Inställningar"
 
-#: qml/pages/HomePage.qml:364 qml/pages/LanguageSelectionPage.qml:18
+#: qml/pages/HomePage.qml:411 qml/pages/LanguageSelectionPage.qml:18
 msgid "Language"
 msgstr "Språk"
 
@@ -360,15 +377,15 @@ msgstr ""
 
 #: qml/pages/SettingsPage.qml:33
 msgid "Sync"
-msgstr ""
+msgstr "Synk"
 
 #: qml/pages/SettingsPage.qml:38
 msgid "Sync while app is active"
-msgstr ""
+msgstr "Synka när appen är aktiv"
 
 #: qml/pages/SettingsPage.qml:44
 msgid "Sync on startup"
-msgstr ""
+msgstr "Synka vid start"
 
 #: qml/pages/SettingsPage.qml:51
 msgid ""

@@ -3,7 +3,8 @@
 ## Unreleased
 
 - Aligned and hardened the Online Accounts flow with the rest of the Nextcloud suite: serialized verification, stale credential clearing on account switch, no normal diagnostic UI, and regression-test coverage.
-- Added the shared top-bar sync status indicator and compact status dialog used by the suite, while keeping the current read-only WebDAV root listing behavior.
+- Added the shared top-bar sync status indicator and compact status dialog used by the suite.
+- Added read-only WebDAV folder browsing for root and nested folders.
 
 ## 0.0.1 - 2026-06-14
 

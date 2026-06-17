@@ -9,6 +9,8 @@ Item {
     property string syncStateColor: "#b37a2a"
     property string accountAvatarUrl: accountSettings.avatarUrl || ""
     property var entries: []
+    property string currentPath: ""
+    property string titleText: i18n.tr("Files")
     property string activeAccountKey: ""
     property bool applyingAccountSelection: false
 
@@ -36,7 +38,7 @@ Item {
                 accountSettings.avatarUrl = controller.accountAvatarUrl
             }
             controller.activeAccountKey = controller.accountKey()
-            api.loadRoot(serverUrl, userName, secret)
+            api.loadPath(serverUrl, userName, secret, controller.currentPath)
         }
         onFailed: {
             controller.loading = false
@@ -49,7 +51,9 @@ Item {
     FilesApiClient {
         id: api
         onLoaded: {
+            controller.currentPath = path
             controller.entries = entries
+            controller.titleText = path.length > 0 ? path.replace(/\/+$/, "") : i18n.tr("Files")
             controller.loading = false
             controller.statusText = entries.length > 0 ? i18n.tr("Loaded %1 item(s).").arg(entries.length) : i18n.tr("No items found.")
             controller.syncStateText = i18n.tr("Up to date")
@@ -75,6 +79,21 @@ Item {
         syncStateText = i18n.tr("Syncing")
         syncStateColor = "#2c7fb8"
         session.authenticate()
+    }
+
+    function openFolder(path) {
+        currentPath = path || ""
+        refresh()
+    }
+
+    function goUp() {
+        var clean = String(currentPath || "").replace(/\/+$/, "")
+        if (clean.length === 0) {
+            return
+        }
+        var slash = clean.lastIndexOf("/")
+        currentPath = slash >= 0 ? clean.substring(0, slash + 1) : ""
+        refresh()
     }
 
     function applyAccountSelection(accountId, displayName, providerId, serviceId, serverUrl, avatarUrl) {
@@ -112,6 +131,8 @@ Item {
 
     function clearAccountData() {
         entries = []
+        currentPath = ""
+        titleText = i18n.tr("Files")
         accountAvatarUrl = accountSettings.avatarUrl || ""
         loading = false
         statusText = accountSettings.accountId > 0
