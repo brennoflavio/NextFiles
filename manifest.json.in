@@ -10,7 +10,7 @@
             "desktop": "nextfiles.desktop"
         }
     },
-    "version": "0.0.4",
+    "version": "@NEXTFILES_VERSION@",
     "maintainer": "Etherghost <noreply@cloudsite.se>",
     "framework": "$ENV{CLICK_FRAMEWORK}"
 }

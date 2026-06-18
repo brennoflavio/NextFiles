@@ -6,7 +6,7 @@ Page {
     id: page
 
     property var appController
-    readonly property string appVersion: "0.0.4"
+    readonly property string appVersion: typeof nextfilesAppVersion !== "undefined" ? nextfilesAppVersion : "development"
 
     header: PageHeader {
         title: i18n.tr("About")

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: nextfiles.cloudsite\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-17 20:04+0000\n"
+"POT-Creation-Date: 2026-06-18 21:58+0200\n"
 "Language: sv\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
@@ -28,7 +28,8 @@ msgstr ""
 
 #: qml/backend/AccountSessionAdapter.qml:131
 msgid "No server URL configured. Open Account and authorize the OS account."
-msgstr "Ingen serveradress är konfigurerad. Öppna Konto och auktorisera OS-kontot."
+msgstr ""
+"Ingen serveradress är konfigurerad. Öppna Konto och auktorisera OS-kontot."
 
 #: qml/backend/AccountSessionAdapter.qml:156
 #, fuzzy
@@ -151,70 +152,84 @@ msgid ""
 "owners."
 msgstr ""
 
-#: qml/pages/AccountSelectionPage.qml:30
+#: qml/pages/AccountSelectionPage.qml:32
 msgid "Select an account and authorize it for NextFiles."
 msgstr "Välj ett konto och auktorisera det för NextFiles."
 
-#: qml/pages/AccountSelectionPage.qml:37
+#: qml/pages/AccountSelectionPage.qml:39
 #, fuzzy
 msgid "Accounts"
 msgstr "Konto"
 
-#: qml/pages/AccountSelectionPage.qml:84
+#: qml/pages/AccountSelectionPage.qml:87
 msgid ""
 "Authorization succeeded, but the Ubuntu Touch account did not expose a "
 "server address for NextFiles."
 msgstr ""
 
-#: qml/pages/AccountSelectionPage.qml:86
+#: qml/pages/AccountSelectionPage.qml:89
 msgid ""
 "Authorization succeeded for %1. Credentials are available to the app, but "
 "were not displayed or stored."
 msgstr ""
 
-#: qml/pages/AccountSelectionPage.qml:118
+#: qml/pages/AccountSelectionPage.qml:121
 msgid ""
 "Authorization failed: %1. If the system did not show an Online Accounts "
 "prompt, open System Settings > Accounts and allow NextFiles for this "
 "account, then try again."
 msgstr ""
 
-#: qml/pages/AccountSelectionPage.qml:141
+#: qml/pages/AccountSelectionPage.qml:144
 msgid "System account authorization completed. Verifying access..."
 msgstr "Systemkontots auktorisering är klar. Verifierar åtkomst..."
 
-#: qml/pages/AccountSelectionPage.qml:144
+#: qml/pages/AccountSelectionPage.qml:147
 msgid ""
 "System account authorization was cancelled or did not return an account."
-msgstr ""
+msgstr "Systemets kontoauktorisering avbröts eller returnerade inget konto."
 
-#: qml/pages/AccountSelectionPage.qml:201 qml/pages/HomePage.qml:407
+#: qml/pages/AccountSelectionPage.qml:208
+msgid "Open system accounts?"
+msgstr "Öppna systemets konton?"
+
+#: qml/pages/AccountSelectionPage.qml:212
+msgid "Open accounts"
+msgstr "Öppna konton"
+
+#: qml/pages/AccountSelectionPage.qml:221
+msgid "Later"
+msgstr "Senare"
+
+#: qml/pages/AccountSelectionPage.qml:250 qml/pages/HomePage.qml:407
 msgid "Account"
 msgstr "Konto"
 
-#: qml/pages/AccountSelectionPage.qml:268
+#: qml/pages/AccountSelectionPage.qml:317
 msgid "Server address"
 msgstr "Serveradress"
 
-#: qml/pages/AccountSelectionPage.qml:276
+#: qml/pages/AccountSelectionPage.qml:325
 msgid "https://cloud.example.com"
 msgstr "https://cloud.example.com"
 
-#: qml/pages/AccountSelectionPage.qml:285
+#: qml/pages/AccountSelectionPage.qml:334
 msgid ""
-"The account still comes from Ubuntu Touch Online Accounts. Edit this only if "
-"the system account did not expose the correct server address."
+"This app uses Ubuntu Touch Online Accounts. Edit this only if the system "
+"account did not expose the correct server address."
 msgstr ""
+"Appen använder Ubuntu Touch Online Accounts. Ändra detta endast om "
+"systemkontot inte visar rätt serveradress."
 
-#: qml/pages/AccountSelectionPage.qml:293
+#: qml/pages/AccountSelectionPage.qml:342
 msgid "Available accounts"
 msgstr "Tillgängliga konton"
 
-#: qml/pages/AccountSelectionPage.qml:319
+#: qml/pages/AccountSelectionPage.qml:368
 msgid "No Nextcloud account found"
 msgstr "Inget Nextcloud-konto hittades"
 
-#: qml/pages/AccountSelectionPage.qml:326
+#: qml/pages/AccountSelectionPage.qml:375
 msgid ""
 "Add a Nextcloud or ownCloud account in Ubuntu Touch System Settings > "
 "Accounts. Then return here and select it."
@@ -222,81 +237,118 @@ msgstr ""
 "Lägg till ett Nextcloud- eller ownCloud-konto i Ubuntu Touch "
 "systeminställningar > Konton. Gå sedan tillbaka hit och välj det."
 
-#: qml/pages/AccountSelectionPage.qml:443
+#: qml/pages/AccountSelectionPage.qml:492
 msgid "Allow NextFiles in Ubuntu Touch account settings first"
 msgstr "Tillåt först NextFiles i Ubuntu Touch-kontoinställningarna"
 
-#: qml/pages/AccountSelectionPage.qml:443
+#: qml/pages/AccountSelectionPage.qml:492
 msgid "Allowed for NextFiles"
 msgstr "Tillåtet för NextFiles"
 
-#: qml/pages/AccountSelectionPage.qml:444
+#: qml/pages/AccountSelectionPage.qml:493
 msgid "Nextcloud account discovered"
 msgstr "Nextcloud-konto hittat"
 
-#: qml/pages/AccountSelectionPage.qml:457
+#: qml/pages/AccountSelectionPage.qml:506
 msgid "Verify selected account"
 msgstr "Verifiera valt konto"
 
-#: qml/pages/AccountSelectionPage.qml:457
+#: qml/pages/AccountSelectionPage.qml:506
 msgid "Verifying account..."
 msgstr "Verifierar konto..."
 
-#: qml/pages/AccountSelectionPage.qml:507
+#: qml/pages/AccountSelectionPage.qml:556
 msgid "Selected %1. Verifying authorization..."
 msgstr "Valde %1. Verifierar auktorisering..."
 
-#: qml/pages/AccountSelectionPage.qml:564
+#: qml/pages/AccountSelectionPage.qml:613
 msgid "Saved account selected. Verify again if needed."
 msgstr "Sparat konto valt. Verifiera igen vid behov."
 
-#: qml/pages/AccountSelectionPage.qml:682
-#: qml/pages/AccountSelectionPage.qml:695
+#: qml/pages/AccountSelectionPage.qml:731
+#: qml/pages/AccountSelectionPage.qml:744
 msgid "Select an account first."
 msgstr "Välj ett konto först."
 
-#: qml/pages/AccountSelectionPage.qml:700
+#: qml/pages/AccountSelectionPage.qml:749
 msgid "Verifying Online Accounts authorization..."
 msgstr "Verifierar Online Accounts-auktorisering..."
 
-#: qml/pages/AccountSelectionPage.qml:719
+#: qml/pages/AccountSelectionPage.qml:769
 msgid ""
 "This account is not allowed for NextFiles yet. Open Ubuntu Touch System "
-"Settings > Accounts, select the Nextcloud account, allow NextFiles, then "
-"return here and select the account again."
+"Settings > Accounts, allow NextFiles for this account, then return here."
 msgstr ""
 "Det här kontot är inte tillåtet för NextFiles än. Öppna Ubuntu Touch "
-"systeminställningar > Konton, välj Nextcloud-kontot, tillåt NextFiles och gå "
-"sedan tillbaka hit och välj kontot igen."
+"systeminställningar > Konton, tillåt NextFiles för detta konto och återvänd "
+"hit."
 
-#: qml/pages/AccountSelectionPage.qml:773
+#: qml/pages/AccountSelectionPage.qml:799
+msgid ""
+"Add a Nextcloud or ownCloud account in Ubuntu Touch System Settings, then "
+"return to NextFiles."
+msgstr ""
+"Lägg till ett Nextcloud- eller ownCloud-konto i Ubuntu Touch "
+"systeminställningar och återvänd sedan till NextFiles."
+
+#: qml/pages/AccountSelectionPage.qml:806
+msgid ""
+"Open Ubuntu Touch System Settings, select %1, allow NextFiles for that "
+"account, then return here. NextFiles will verify it automatically."
+msgstr ""
+"Öppna Ubuntu Touch systeminställningar, välj %1, tillåt NextFiles för det "
+"kontot och återvänd hit. NextFiles verifierar det automatiskt."
+
+#: qml/pages/AccountSelectionPage.qml:810
+msgid ""
+"Open Ubuntu Touch System Settings, select the Nextcloud account, allow "
+"NextFiles for that account, then return here. NextFiles will verify it "
+"automatically."
+msgstr ""
+"Öppna Ubuntu Touch systeminställningar, välj Nextcloud-kontot, tillåt "
+"NextFiles för det kontot och återvänd hit. NextFiles verifierar det "
+"automatiskt."
+
+#: qml/pages/AccountSelectionPage.qml:820
+msgid "Account permission detected. Verifying access..."
+msgstr "Kontobehörighet hittades. Verifierar åtkomst..."
+
+#: qml/pages/AccountSelectionPage.qml:824
+msgid ""
+"Waiting for account permission. If you already allowed NextFiles, return "
+"here and wait a moment."
+msgstr ""
+"Väntar på kontobehörighet. Om du redan har tillåtit NextFiles, återvänd hit "
+"och vänta en stund."
+
+#: qml/pages/AccountSelectionPage.qml:860
 msgid ""
 "No account is saved yet. Select a Nextcloud account below, authorize it, and "
 "verify access."
 msgstr ""
 
-#: qml/pages/AccountSelectionPage.qml:776
+#: qml/pages/AccountSelectionPage.qml:863
 msgid ""
 "%1 on %2\n"
 "providerId=%3 serviceId=%4"
 msgstr ""
 
-#: qml/pages/AccountSelectionPage.qml:777
+#: qml/pages/AccountSelectionPage.qml:864
 #, fuzzy
 msgid "Saved account"
 msgstr "Konto"
 
-#: qml/pages/AccountSelectionPage.qml:778
+#: qml/pages/AccountSelectionPage.qml:865
 msgid "server URL missing"
 msgstr "serveradress saknas"
 
-#: qml/pages/AccountSelectionPage.qml:790
-#: qml/pages/AccountSelectionPage.qml:818
+#: qml/pages/AccountSelectionPage.qml:877
+#: qml/pages/AccountSelectionPage.qml:905
 #, fuzzy
 msgid "No account selected"
 msgstr "Nextcloud-konto hittat"
 
-#: qml/pages/AccountSelectionPage.qml:801
+#: qml/pages/AccountSelectionPage.qml:888
 msgid "The selected Ubuntu Touch account did not expose a server address."
 msgstr "Det valda Ubuntu Touch-kontot exponerade ingen serveradress."
 

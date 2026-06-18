@@ -11,6 +11,10 @@
 #include <QtGlobal>
 #include <initializer_list>
 
+#ifndef NEXTFILES_VERSION
+#define NEXTFILES_VERSION "development"
+#endif
+
 namespace {
 QString environmentValue(const char *name)
 {
@@ -144,6 +148,7 @@ int main(int argc, char *argv[])
         && !desktopTestSecret.isEmpty();
 
     QQuickView view;
+    view.rootContext()->setContextProperty(QStringLiteral("nextfilesAppVersion"), QStringLiteral(NEXTFILES_VERSION));
     view.rootContext()->setContextProperty(QStringLiteral("desktopLarge"), desktopLarge);
     view.rootContext()->setContextProperty(QStringLiteral("desktopDarkMode"), desktopDarkMode);
     view.rootContext()->setContextProperty(QStringLiteral("desktopTestAuthEnabled"), desktopTestAuthEnabled);
