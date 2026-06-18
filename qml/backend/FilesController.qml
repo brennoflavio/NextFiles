@@ -13,6 +13,7 @@ Item {
     property string titleText: i18n.tr("Files")
     property string activeAccountKey: ""
     property bool applyingAccountSelection: false
+    property int accountRequestGeneration: 0
 
     Settings {
         id: accountSettings
@@ -32,7 +33,11 @@ Item {
 
     AccountSessionAdapter {
         id: session
-        onAuthenticated: {
+        onAuthenticated: function(userName, secret, serverUrl, accountId, serviceId) {
+            if (!controller.isCurrentAccountResponse(accountId, serviceId, serverUrl)) {
+                console.log("NextFiles Controller ignored stale auth response accountId=" + accountId + " serviceId=" + serviceId)
+                return
+            }
             controller.accountAvatarUrl = avatarUrl(serverUrl, userName)
             if (controller.accountAvatarUrl.length > 0) {
                 accountSettings.avatarUrl = controller.accountAvatarUrl
@@ -50,7 +55,11 @@ Item {
 
     FilesApiClient {
         id: api
-        onLoaded: {
+        onLoaded: function(path, entries, generation) {
+            if (!controller.isCurrentApiGeneration(generation)) {
+                console.log("NextFiles Controller ignored stale API loaded generation=" + generation)
+                return
+            }
             controller.currentPath = path
             controller.entries = entries
             controller.titleText = path.length > 0 ? path.replace(/\/+$/, "") : i18n.tr("Files")
@@ -59,7 +68,11 @@ Item {
             controller.syncStateText = i18n.tr("Up to date")
             controller.syncStateColor = "#5a8f3c"
         }
-        onFailed: {
+        onFailed: function(message, generation) {
+            if (!controller.isCurrentApiGeneration(generation)) {
+                console.log("NextFiles Controller ignored stale API failure generation=" + generation)
+                return
+            }
             controller.loading = false
             controller.statusText = message
             controller.syncStateText = i18n.tr("Sync failed")
@@ -69,6 +82,7 @@ Item {
 
     function refresh() {
         session.setAccount(accountSettings.accountId, accountSettings.providerId, accountSettings.serviceId, accountSettings.serverUrl)
+        api.requestGeneration = accountRequestGeneration
         var key = accountKey()
         if (key !== activeAccountKey) {
             clearAccountData()
@@ -97,6 +111,8 @@ Item {
     }
 
     function applyAccountSelection(accountId, displayName, providerId, serviceId, serverUrl, avatarUrl) {
+        accountRequestGeneration += 1
+        stopAccountActivity()
         applyingAccountSelection = true
         accountSettings.accountId = accountId
         accountSettings.displayName = displayName || ""
@@ -122,11 +138,20 @@ Item {
             return
         }
 
+        accountRequestGeneration += 1
+        stopAccountActivity()
         clearAccountData()
         activeAccountKey = key
         if (accountSettings.accountId > 0 && accountSettings.serviceId.length > 0 && accountSettings.serverUrl.length > 0) {
             refreshTimer.restart()
         }
+    }
+
+    function stopAccountActivity() {
+        refreshTimer.stop()
+        loading = false
+        session.setAccount(accountSettings.accountId, accountSettings.providerId, accountSettings.serviceId, accountSettings.serverUrl)
+        api.requestGeneration = accountRequestGeneration
     }
 
     function clearAccountData() {
@@ -153,6 +178,16 @@ Item {
             + "|" + String(providerId || "")
             + "|" + String(serviceId || "")
             + "|" + String(serverUrl || "")
+    }
+
+    function isCurrentAccountResponse(accountId, serviceId, serverUrl) {
+        return Number(accountId || 0) === Number(accountSettings.accountId || 0)
+            && String(serviceId || "") === String(accountSettings.serviceId || "")
+            && String(serverUrl || "").replace(/\/+$/, "") === String(accountSettings.serverUrl || "").replace(/\/+$/, "")
+    }
+
+    function isCurrentApiGeneration(generation) {
+        return Number(generation || 0) === Number(accountRequestGeneration || 0)
     }
 
     function avatarUrl(serverUrl, userName) {

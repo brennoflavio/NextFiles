@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: nextfiles.cloudsite\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-18 21:25+0000\n"
+"POT-Creation-Date: 2026-06-18 22:04+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,122 +17,122 @@ msgstr ""
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: qml/backend/AccountSessionAdapter.qml:70
+#: qml/backend/AccountSessionAdapter.qml:73
 msgid ""
 "Authentication succeeded, but the required Online Accounts credentials were "
 "not available."
 msgstr ""
 
-#: qml/backend/AccountSessionAdapter.qml:97
+#: qml/backend/AccountSessionAdapter.qml:109
 msgid "Authentication failed: %1"
 msgstr ""
 
-#: qml/backend/AccountSessionAdapter.qml:105
+#: qml/backend/AccountSessionAdapter.qml:117
 msgid "Desktop test credentials are incomplete."
 msgstr ""
 
-#: qml/backend/AccountSessionAdapter.qml:125
+#: qml/backend/AccountSessionAdapter.qml:137
 msgid ""
 "No account selected. Open Account first and authorize a Nextcloud account."
 msgstr ""
 
-#: qml/backend/AccountSessionAdapter.qml:131
+#: qml/backend/AccountSessionAdapter.qml:143
 msgid "No server URL configured. Open Account and authorize the OS account."
 msgstr ""
 
-#: qml/backend/AccountSessionAdapter.qml:156
+#: qml/backend/AccountSessionAdapter.qml:168
 msgid "Waiting for Online Accounts..."
 msgstr ""
 
-#: qml/backend/AccountSessionAdapter.qml:158
+#: qml/backend/AccountSessionAdapter.qml:170
 msgid ""
 "Selected Online Accounts service was not found. Open Account and verify the "
 "account again."
 msgstr ""
 
-#: qml/backend/FilesApiClient.qml:16
+#: qml/backend/FilesApiClient.qml:19
 msgid "Account credentials are incomplete."
 msgstr ""
 
-#: qml/backend/FilesApiClient.qml:32
+#: qml/backend/FilesApiClient.qml:35
 msgid "Files request failed with HTTP %1."
 msgstr ""
 
-#: qml/backend/FilesApiClient.qml:41
+#: qml/backend/FilesApiClient.qml:44
 msgid ""
 "Files request failed because the network request could not be completed."
 msgstr ""
 
-#: qml/backend/FilesApiClient.qml:45
+#: qml/backend/FilesApiClient.qml:48
 msgid "Files request timed out."
 msgstr ""
 
-#: qml/backend/FilesApiClient.qml:66
+#: qml/backend/FilesApiClient.qml:69
 msgid "File"
 msgstr ""
 
-#: qml/backend/FilesApiClient.qml:66
+#: qml/backend/FilesApiClient.qml:69
 msgid "Folder"
 msgstr ""
 
-#: qml/backend/FilesApiClient.qml:111
+#: qml/backend/FilesApiClient.qml:114
 msgid "%1 B"
 msgstr ""
 
-#: qml/backend/FilesApiClient.qml:112
+#: qml/backend/FilesApiClient.qml:115
 msgid "%1 KB"
 msgstr ""
 
-#: qml/backend/FilesApiClient.qml:113
+#: qml/backend/FilesApiClient.qml:116
 msgid "%1 MB"
 msgstr ""
 
-#: qml/backend/FilesController.qml:7 qml/backend/FilesController.qml:140
+#: qml/backend/FilesController.qml:7 qml/backend/FilesController.qml:165
 msgid "Select an account to load root Files/WebDAV entries."
 msgstr ""
 
-#: qml/backend/FilesController.qml:8 qml/backend/FilesController.qml:143
+#: qml/backend/FilesController.qml:8 qml/backend/FilesController.qml:168
 msgid "No account"
 msgstr ""
 
-#: qml/backend/FilesController.qml:13 qml/backend/FilesController.qml:56
-#: qml/backend/FilesController.qml:135
+#: qml/backend/FilesController.qml:13 qml/backend/FilesController.qml:65
+#: qml/backend/FilesController.qml:160
 msgid "Files"
 msgstr ""
 
-#: qml/backend/FilesController.qml:46
+#: qml/backend/FilesController.qml:51
 msgid "Authentication failed"
 msgstr ""
 
-#: qml/backend/FilesController.qml:58
+#: qml/backend/FilesController.qml:67
 msgid "Loaded %1 item(s)."
 msgstr ""
 
-#: qml/backend/FilesController.qml:58
+#: qml/backend/FilesController.qml:67
 msgid "No items found."
 msgstr ""
 
-#: qml/backend/FilesController.qml:59 qml/pages/HomePage.qml:55
+#: qml/backend/FilesController.qml:68 qml/pages/HomePage.qml:55
 msgid "Up to date"
 msgstr ""
 
-#: qml/backend/FilesController.qml:65
+#: qml/backend/FilesController.qml:78
 msgid "Sync failed"
 msgstr ""
 
-#: qml/backend/FilesController.qml:78
+#: qml/backend/FilesController.qml:92
 msgid "Loading..."
 msgstr ""
 
-#: qml/backend/FilesController.qml:79
+#: qml/backend/FilesController.qml:93
 msgid "Syncing"
 msgstr ""
 
-#: qml/backend/FilesController.qml:139
+#: qml/backend/FilesController.qml:164
 msgid "Account changed. Refreshing..."
 msgstr ""
 
-#: qml/backend/FilesController.qml:142
+#: qml/backend/FilesController.qml:167
 msgid "Refreshing"
 msgstr ""
 

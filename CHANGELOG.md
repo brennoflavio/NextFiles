@@ -4,6 +4,7 @@
 
 - Aligned and hardened the Online Accounts flow with the rest of the Nextcloud suite: serialized verification, stale credential clearing on account switch, no normal diagnostic UI, and regression-test coverage.
 - Improved the account setup prompt so a selected account stays selected and is verified automatically after the user returns from Ubuntu Touch account settings.
+- Hardened account switching so stale Online Accounts callbacks and delayed WebDAV responses from a previous account are ignored after selecting another account.
 - Added the shared top-bar sync status indicator and compact status dialog used by the suite.
 - Added read-only WebDAV folder browsing for root and nested folders.
 

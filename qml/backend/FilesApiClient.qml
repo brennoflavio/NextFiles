@@ -3,17 +3,20 @@ import "AuthCore.js" as AuthCore
 
 Item {
     id: api
-    signal loaded(string path, var entries)
-    signal failed(string message)
+    property int requestGeneration: 0
+
+    signal loaded(string path, var entries, int generation)
+    signal failed(string message, int generation)
 
     function loadRoot(serverUrl, userName, secret) {
         loadPath(serverUrl, userName, secret, "")
     }
 
     function loadPath(serverUrl, userName, secret, path) {
+        var generation = requestGeneration
         var base = AuthCore.normalizeServerUrl(serverUrl)
         if (base.length === 0 || userName.length === 0 || secret.length === 0) {
-            failed(i18n.tr("Account credentials are incomplete."))
+            failed(i18n.tr("Account credentials are incomplete."), generation)
             return
         }
         var cleanPath = normalizePath(path)
@@ -29,20 +32,20 @@ Item {
             if (xhr.readyState !== XMLHttpRequest.DONE) return
             if (xhr.status < 200 || xhr.status >= 300) {
                 console.log("NextFiles FilesApi PROPFIND path failed httpStatus=" + xhr.status)
-                failed(i18n.tr("Files request failed with HTTP %1.").arg(xhr.status))
+                failed(i18n.tr("Files request failed with HTTP %1.").arg(xhr.status), generation)
                 return
             }
             var entries = parseDavEntries(xhr.responseText, userName, cleanPath)
             console.log("NextFiles FilesApi PROPFIND path success entries=" + entries.length)
-            loaded(cleanPath, entries)
+            loaded(cleanPath, entries, generation)
         }
         xhr.onerror = function() {
             console.log("NextFiles FilesApi PROPFIND path network error")
-            failed(i18n.tr("Files request failed because the network request could not be completed."))
+            failed(i18n.tr("Files request failed because the network request could not be completed."), generation)
         }
         xhr.ontimeout = function() {
             console.log("NextFiles FilesApi PROPFIND path timeout")
-            failed(i18n.tr("Files request timed out."))
+            failed(i18n.tr("Files request timed out."), generation)
         }
         xhr.send("<?xml version=\"1.0\"?><d:propfind xmlns:d=\"DAV:\"><d:prop><d:displayname/><d:getcontentlength/><d:getlastmodified/><d:resourcetype/></d:prop></d:propfind>")
     }
