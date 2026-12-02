@@ -2,8 +2,9 @@ import QtQuick 2.7
 import QtQuick.Layouts 1.3
 import Lomiri.Components 1.3
 import Lomiri.Components.Popups 1.3
-import QtGraphicalEffects 1.0
 import Qt.labs.settings 1.0
+import UTControls 1.0
+import "qrc:/NextCommon" as NextCommon
 import "../backend"
 
 Page {
@@ -22,6 +23,12 @@ Page {
         property string displayName: ""
     }
 
+    Settings {
+        id: viewSettings
+        category: "view"
+        property string sortMode: "name-asc"
+    }
+
     function openPage(url) {
         drawerOpen = false
         pageStack.push(Qt.resolvedUrl(url), {"appController": appController})
@@ -30,20 +37,30 @@ Page {
     function updateFilteredEntries() {
         var query = String(searchQuery || "").toLowerCase()
         var source = dataController.entries || []
-        if (query.length === 0) {
-            filteredEntries = source
-            return
-        }
-
         var result = []
         for (var i = 0; i < source.length; ++i) {
             var entry = source[i]
             var text = String(entry.title || "") + " " + String(entry.subtitle || "") + " " + String(entry.detail || "")
-            if (text.toLowerCase().indexOf(query) >= 0) {
+            if (query.length === 0 || text.toLowerCase().indexOf(query) >= 0) {
                 result.push(entry)
             }
         }
+        var mode = viewSettings.sortMode
+        result.sort(function(a, b) {
+            if (a.isFolder !== b.isFolder) return a.isFolder ? -1 : 1
+            if (mode === "modified-desc") {
+                var diff = (Date.parse(b.modified) || 0) - (Date.parse(a.modified) || 0)
+                if (diff !== 0) return diff
+            }
+            var byName = String(a.title || "").toLowerCase().localeCompare(String(b.title || "").toLowerCase())
+            return mode === "name-desc" ? -byName : byName
+        })
         filteredEntries = result
+    }
+
+    function setSortMode(mode) {
+        viewSettings.sortMode = mode
+        updateFilteredEntries()
     }
 
     onSearchQueryChanged: updateFilteredEntries()
@@ -80,181 +97,50 @@ Page {
         id: header
         title: ""
 
-        contents: RowLayout {
-            anchors {
-                fill: parent
-                leftMargin: units.gu(1)
-                rightMargin: units.gu(1)
+        contents: Item {
+            anchors.fill: parent
+
+            NextCommon.MainTopBar {
+                searchText: page.searchQuery
+                searchPlaceholder: i18n.tr("Search")
+                filterIconKind: "sort"
+                filterActive: viewSettings.sortMode !== "name-asc"
+                statusKind: page.statusIconKind()
+                statusColor: page.statusAccentColor()
+                statusAnimating: dataController.loading
+                avatarUrl: dataController.accountAvatarUrl
+                accountInitial: page.accountInitial
+                onMenuClicked: page.drawerOpen = true
+                onSearchChanged: page.searchQuery = text
+                onClearSearchClicked: page.searchQuery = ""
+                onFilterClicked: PopupUtils.open(sortDialog)
+                onStatusClicked: PopupUtils.open(statusDetailsDialog)
+                onAccountClicked: page.openPage("AccountSelectionPage.qml")
             }
-            spacing: units.gu(0.75)
+        }
+    }
 
-            Button {
-                Layout.preferredWidth: units.gu(5)
-                Layout.preferredHeight: units.gu(5)
-                text: "\u2630"
-                onClicked: page.drawerOpen = true
+    Component {
+        id: sortDialog
+
+        Dialog {
+            id: dialog
+            title: i18n.tr("Sort")
+
+            AppButton {
+                text: i18n.tr("Name (A-Z)")
+                variant: viewSettings.sortMode === "name-asc" ? "primary" : "normal"
+                onClicked: { page.setSortMode("name-asc"); PopupUtils.close(dialog) }
             }
-
-            TextField {
-                id: searchField
-                Layout.fillWidth: true
-                placeholderText: i18n.tr("Search")
-                text: page.searchQuery
-                onTextChanged: page.searchQuery = text
+            AppButton {
+                text: i18n.tr("Name (Z-A)")
+                variant: viewSettings.sortMode === "name-desc" ? "primary" : "normal"
+                onClicked: { page.setSortMode("name-desc"); PopupUtils.close(dialog) }
             }
-
-            Button {
-                Layout.preferredWidth: units.gu(5)
-                Layout.preferredHeight: units.gu(5)
-                text: "\u2715"
-                visible: searchField.text.length > 0
-                onClicked: {
-                    searchField.text = ""
-                    page.searchQuery = ""
-                }
-            }
-
-            Button {
-                Layout.preferredWidth: units.gu(5)
-                Layout.preferredHeight: units.gu(5)
-                iconName: "reload"
-                onClicked: dataController.refresh()
-            }
-
-            Rectangle {
-                Layout.preferredWidth: units.gu(5)
-                Layout.preferredHeight: units.gu(5)
-                radius: units.gu(2.5)
-                color: "transparent"
-                border.width: 2
-                border.color: page.statusAccentColor()
-
-                Item {
-                    id: statusIcon
-                    anchors.centerIn: parent
-                    width: units.gu(2.8)
-                    height: units.gu(2.8)
-
-                    RotationAnimation on rotation {
-                        from: 0
-                        to: 360
-                        duration: 900
-                        loops: Animation.Infinite
-                        running: dataController.loading
-                    }
-
-                    Connections {
-                        target: dataController
-                        onLoadingChanged: {
-                            if (!dataController.loading) {
-                                statusIcon.rotation = 0
-                            }
-                        }
-                    }
-
-                    Canvas {
-                        id: statusCanvas
-                        anchors.fill: parent
-                        property string paintColor: page.statusAccentColor()
-                        onPaintColorChanged: requestPaint()
-                        onPaint: {
-                            var ctx = getContext("2d")
-                            var w = width
-                            var h = height
-                            var s = Math.min(w, h)
-                            ctx.clearRect(0, 0, w, h)
-                            ctx.strokeStyle = paintColor
-                            ctx.fillStyle = paintColor
-                            ctx.lineWidth = Math.max(2.4, s * 0.13)
-                            ctx.lineCap = "round"
-                            ctx.lineJoin = "round"
-
-                            if (page.statusIconKind() === "syncing") {
-                                ctx.beginPath()
-                                ctx.arc(w / 2, h / 2, s * 0.35, Math.PI * 0.15, Math.PI * 1.55, false)
-                                ctx.stroke()
-                                ctx.beginPath()
-                                ctx.moveTo(w * 0.77, h * 0.30)
-                                ctx.lineTo(w * 0.82, h * 0.52)
-                                ctx.lineTo(w * 0.62, h * 0.45)
-                                ctx.stroke()
-                            } else if (page.statusIconKind() === "synced") {
-                                ctx.beginPath()
-                                ctx.moveTo(w * 0.22, h * 0.54)
-                                ctx.lineTo(w * 0.42, h * 0.72)
-                                ctx.lineTo(w * 0.78, h * 0.28)
-                                ctx.stroke()
-                            } else {
-                                ctx.beginPath()
-                                ctx.arc(w / 2, h / 2, s * 0.36, 0, Math.PI * 2, false)
-                                ctx.stroke()
-                                ctx.beginPath()
-                                ctx.moveTo(w / 2, h * 0.26)
-                                ctx.lineTo(w / 2, h * 0.58)
-                                ctx.stroke()
-                                ctx.beginPath()
-                                ctx.arc(w / 2, h * 0.75, s * 0.035, 0, Math.PI * 2, false)
-                                ctx.fill()
-                            }
-                        }
-
-                        Connections {
-                            target: dataController
-                            onLoadingChanged: statusCanvas.requestPaint()
-                            onSyncStateTextChanged: statusCanvas.requestPaint()
-                            onSyncStateColorChanged: statusCanvas.requestPaint()
-                        }
-                    }
-                }
-
-                MouseArea {
-                    anchors.fill: parent
-                    onClicked: PopupUtils.open(statusDetailsDialog)
-                }
-            }
-
-            Rectangle {
-                Layout.preferredWidth: units.gu(5)
-                Layout.preferredHeight: units.gu(5)
-                radius: units.gu(2.5)
-                color: "#2c7fb8"
-                border.width: 1
-                border.color: "#7a7a7a"
-
-                Image {
-                    id: accountAvatarSource
-                    anchors.fill: parent
-                    source: dataController.accountAvatarUrl
-                    fillMode: Image.PreserveAspectCrop
-                    visible: false
-                }
-
-                Rectangle {
-                    id: accountAvatarMask
-                    anchors.fill: parent
-                    radius: width / 2
-                    visible: false
-                }
-
-                OpacityMask {
-                    anchors.fill: parent
-                    source: accountAvatarSource
-                    maskSource: accountAvatarMask
-                    visible: accountAvatarSource.status === Image.Ready
-                }
-
-                Label {
-                    anchors.centerIn: parent
-                    text: page.accountInitial
-                    color: "white"
-                    font.bold: true
-                    visible: accountAvatarSource.status !== Image.Ready
-                }
-
-                MouseArea {
-                    anchors.fill: parent
-                    onClicked: page.openPage("AccountSelectionPage.qml")
-                }
+            AppButton {
+                text: i18n.tr("Newest first")
+                variant: viewSettings.sortMode === "modified-desc" ? "primary" : "normal"
+                onClicked: { page.setSortMode("modified-desc"); PopupUtils.close(dialog) }
             }
         }
     }
@@ -308,18 +194,6 @@ Page {
             RowLayout {
                 Layout.fillWidth: true
                 spacing: units.gu(1)
-                Image { Layout.preferredWidth: units.gu(6); Layout.preferredHeight: units.gu(6); source: dataController.accountAvatarUrl.length > 0 ? dataController.accountAvatarUrl : "qrc:/assets/logo.svg"; fillMode: Image.PreserveAspectFit }
-                ColumnLayout {
-                    Layout.fillWidth: true
-                    Label { Layout.fillWidth: true; text: appController.appName; fontSize: "x-large"; font.bold: true; elide: Text.ElideRight }
-                    Label { Layout.fillWidth: true; text: appController.appDescription; wrapMode: Text.WordWrap; maximumLineCount: 2; opacity: 0.8 }
-                }
-            }
-
-            Rectangle { Layout.fillWidth: true; height: 1; color: theme.palette.normal.base }
-            RowLayout {
-                Layout.fillWidth: true
-                spacing: units.gu(1)
                 Button {
                     Layout.preferredWidth: units.gu(5)
                     Layout.preferredHeight: units.gu(4)
@@ -337,8 +211,9 @@ Page {
 
             Repeater {
                 model: page.filteredEntries
-                delegate: ListItem {
-                    height: units.gu(7)
+                delegate: Item {
+                    Layout.fillWidth: true
+                    Layout.preferredHeight: units.gu(7)
                     Rectangle {
                         anchors { fill: parent; margins: units.gu(0.35) }
                         radius: units.gu(0.7)
@@ -371,46 +246,30 @@ Page {
                 }
             }
 
-            Label {
+            EmptyState {
                 Layout.fillWidth: true
-                visible: page.filteredEntries.length === 0 && dataController.currentPath.length > 0 && !dataController.loading && page.searchQuery.length === 0
-                text: i18n.tr("This folder is empty.")
-                wrapMode: Text.WordWrap
-                opacity: 0.72
-            }
-
-            Label {
-                Layout.fillWidth: true
-                visible: page.filteredEntries.length === 0 && !dataController.loading && (page.searchQuery.length > 0 || dataController.currentPath.length === 0)
-                text: page.searchQuery.length > 0 ? i18n.tr("No matching items") : appController.apiNote
-                wrapMode: Text.WordWrap
-                opacity: 0.72
+                Layout.topMargin: units.gu(4)
+                visible: page.filteredEntries.length === 0 && !dataController.loading
+                iconName: page.searchQuery.length > 0 ? "find" : "folder-symbolic"
+                title: page.searchQuery.length > 0 ? i18n.tr("No matching items") : i18n.tr("This folder is empty.")
             }
         }
     }
 
     Rectangle { anchors.fill: parent; color: "#000000"; opacity: page.drawerOpen ? 0.36 : 0; visible: page.drawerOpen; z: 8; MouseArea { anchors.fill: parent; onClicked: page.drawerOpen = false } }
-    Rectangle {
+    NextCommon.DrawerShell {
         id: drawer
         anchors { top: parent.top; bottom: parent.bottom; left: parent.left }
-        width: Math.min(parent.width * 0.78, units.gu(44))
-        color: theme.palette.normal.background
-        border.width: 1
-        border.color: theme.palette.normal.base
         visible: page.drawerOpen
         z: 9
-        ColumnLayout {
-            anchors { fill: parent; margins: units.gu(2) }
-            spacing: units.gu(1)
-            Label { Layout.fillWidth: true; text: appController.appName; fontSize: "x-large"; font.bold: true; elide: Text.ElideRight }
-            Label { Layout.fillWidth: true; text: i18n.tr("Nextcloud account"); font.bold: true; opacity: 0.72 }
-            Button { Layout.fillWidth: true; text: i18n.tr("Account"); onClicked: page.openPage("AccountSelectionPage.qml") }
-            Rectangle { Layout.fillWidth: true; height: 1; color: theme.palette.normal.base }
-            Label { Layout.fillWidth: true; text: i18n.tr("App"); font.bold: true; opacity: 0.72 }
-            Button { Layout.fillWidth: true; text: i18n.tr("Settings"); onClicked: page.openPage("SettingsPage.qml") }
-            Button { Layout.fillWidth: true; text: i18n.tr("Language"); onClicked: page.openPage("LanguageSelectionPage.qml") }
-            Button { Layout.fillWidth: true; text: i18n.tr("About"); onClicked: page.openPage("AboutPage.qml") }
-            Item { Layout.fillHeight: true }
-        }
+        appName: appController.appName
+        bottomItems: [
+            {"label": i18n.tr("Language"), "page": "LanguageSelectionPage.qml"},
+            {"label": i18n.tr("Account"), "page": "AccountSelectionPage.qml"},
+            {"label": i18n.tr("Settings"), "page": "SettingsPage.qml"},
+            {"label": i18n.tr("About"), "page": "AboutPage.qml"}
+        ]
+        onCloseClicked: page.drawerOpen = false
+        onBottomItemClicked: page.openPage(pageUrl)
     }
 }

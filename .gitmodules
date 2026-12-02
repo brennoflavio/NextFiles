@@ -1,0 +1,6 @@
+[submodule "vendor/NextCommon"]
+	path = vendor/NextCommon
+	url = ../NextCommon.git
+[submodule "vendor/UTControls"]
+	path = vendor/UTControls
+	url = ../UTControls.git

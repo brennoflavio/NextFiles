@@ -2,6 +2,7 @@
 #include <QFile>
 #include <QGuiApplication>
 #include <QHash>
+#include <QQmlEngine>
 #include <QQuickView>
 #include <QQmlContext>
 #include <QSettings>
@@ -155,6 +156,7 @@ int main(int argc, char *argv[])
     view.rootContext()->setContextProperty(QStringLiteral("desktopTestServerUrl"), desktopTestAuthEnabled ? desktopTestServer : QString());
     view.rootContext()->setContextProperty(QStringLiteral("desktopTestUserName"), desktopTestAuthEnabled ? desktopTestUserName : QString());
     view.rootContext()->setContextProperty(QStringLiteral("desktopTestSecret"), desktopTestAuthEnabled ? desktopTestSecret : QString());
+    view.engine()->addImportPath(QStringLiteral("qrc:/"));
     view.setSource(QUrl(QStringLiteral("qrc:/Main.qml")));
     view.setResizeMode(QQuickView::SizeRootObjectToView);
     if (desktopLarge) {

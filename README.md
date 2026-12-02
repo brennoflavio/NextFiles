@@ -8,11 +8,27 @@ NextFiles is not affiliated with, endorsed by, or sponsored by Nextcloud GmbH or
 
 ## Current Status
 
-Shared Ubuntu Touch application shell is in place: hamburger/search/sync-status/avatar top bar, hamburger navigation, settings, language selection, about page, Online Accounts/AppArmor declarations, icons, translation scaffold, desktop dark debug support, and desktop test-account support. The account page discovers Ubuntu Touch Nextcloud/ownCloud accounts, guides the user to allow NextFiles in OS account settings when needed, keeps the selected account while the user grants OS permission, verifies automatically after the user returns, serializes verification while running, clears stale in-memory credentials when switching accounts, ignores delayed auth/WebDAV responses from the previous account, and keeps technical diagnostics out of the normal UI. Read-only WebDAV folder browsing is implemented for root and nested folders. The top-bar sync icon shows loading/success/error state and opens a compact status dialog. File previews/downloads, upload, cache, and sync are not implemented yet.
+Shared Ubuntu Touch application shell is in place: hamburger/search/sync-status/avatar top bar, hamburger navigation, settings, language selection, about page, Online Accounts/AppArmor declarations, icons, translation scaffold, desktop dark debug support, and desktop test-account support. The account page discovers Ubuntu Touch Nextcloud/ownCloud accounts, guides the user to allow NextFiles in OS account settings when needed, keeps the selected account while the user grants OS permission, verifies automatically after the user returns, serializes verification while running, clears stale in-memory credentials when switching accounts, ignores delayed auth/WebDAV responses from the previous account, and keeps technical diagnostics out of the normal UI. Read-only WebDAV folder browsing is implemented for root and nested folders, with search and sorting (name A-Z, name Z-A, newest first; folders first). The top-bar sync icon shows loading/success/error state and opens a compact status dialog. File previews/downloads, upload, cache, and sync are not implemented yet.
 
 ## Authentication
 
 NextFiles will always use Ubuntu Touch Online Accounts only. Users should add a Nextcloud or ownCloud account in Ubuntu Touch System Settings > Accounts. If the selected account has not allowed NextFiles yet, the app opens a guided prompt to the OS account settings, keeps the account selected, and verifies access automatically when the user returns. Credentials are kept only in memory.
+
+## Shared Components
+
+The app shell comes from two git submodules under `vendor/`:
+
+- `vendor/NextCommon` - shared NextApps account, top bar, drawer, settings, language and about pages
+- `vendor/UTControls` - generic Ubuntu Touch controls (buttons, dialogs, empty states)
+
+Clone with submodules, or initialize them in an existing clone:
+
+```bash
+git clone --recurse-submodules <repository-url>
+git submodule update --init --recursive
+```
+
+Each submodule is pinned to a tested commit. Change shared behavior in the NextCommon or UTControls repository first, then move the pin here.
 
 ## Build
 

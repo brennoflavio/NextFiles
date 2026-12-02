@@ -1,5 +1,6 @@
 import QtQuick 2.7
 import Qt.labs.settings 1.0
+import "qrc:/NextCommon/UrlHelpers.js" as UrlHelpers
 
 Item {
     id: controller
@@ -191,8 +192,7 @@ Item {
     }
 
     function avatarUrl(serverUrl, userName) {
-        if (!serverUrl || !userName) return ""
-        return String(serverUrl).replace(/\/+$/, "") + "/index.php/avatar/" + encodeURIComponent(userName) + "/64"
+        return UrlHelpers.avatarUrl(serverUrl, userName, 64)
     }
 
     Timer {

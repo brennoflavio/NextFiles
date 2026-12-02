@@ -1,5 +1,5 @@
 import QtQuick 2.7
-import "AuthCore.js" as AuthCore
+import "qrc:/NextCommon/UrlHelpers.js" as UrlHelpers
 
 Item {
     id: api
@@ -14,14 +14,14 @@ Item {
 
     function loadPath(serverUrl, userName, secret, path) {
         var generation = requestGeneration
-        var base = AuthCore.normalizeServerUrl(serverUrl)
+        var base = UrlHelpers.normalizeServerUrl(serverUrl)
         if (base.length === 0 || userName.length === 0 || secret.length === 0) {
             failed(i18n.tr("Account credentials are incomplete."), generation)
             return
         }
         var cleanPath = normalizePath(path)
         var url = base + "/remote.php/dav/files/" + encodeURIComponent(userName) + encodePath(cleanPath)
-        console.log("NextFiles FilesApi PROPFIND path serverUrlConfigured=" + AuthCore.hasValue(base) + " pathLength=" + cleanPath.length)
+        console.log("NextFiles FilesApi PROPFIND path serverUrlConfigured=" + (base.length > 0) + " pathLength=" + cleanPath.length)
         var xhr = new XMLHttpRequest()
         xhr.open("PROPFIND", url)
         xhr.timeout = 15000
