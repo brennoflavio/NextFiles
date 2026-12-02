@@ -2,7 +2,7 @@
 
 Native Ubuntu Touch client for Nextcloud Files.
 
-This project follows the same Ubuntu Touch development approach as NextNotes and NextNews. The Android app is used as a functional and layout reference only; Android code is not copied.
+This project follows the same Ubuntu Touch development approach as NextNotes and NextNews.
 
 NextFiles is not affiliated with, endorsed by, or sponsored by Nextcloud GmbH or the Nextcloud project.
 
@@ -77,12 +77,6 @@ The credentials are passed to the app at runtime only and are never committed.
 ```bash
 ~/.local/bin/clickable script test
 ```
-
-## Android Reference
-
-The official Nextcloud Android app (`https://github.com/nextcloud/android.git`, revision `2b84ff514a655f8ca4388c90e964d35a11f8f3ac`) is used as a functional and layout reference. It is a separate clone and is not part of this repository.
-
-Use it to study behavior, API usage, navigation, and layout. Do not copy Android code.
 
 ## License
 
