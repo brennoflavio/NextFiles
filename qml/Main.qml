@@ -20,7 +20,7 @@ MainView {
     AppController {
         id: appController
         appName: "NextFiles"
-        appDescription: "Native but simple Ubuntu Touch client for Nextcloud Files."
+        appDescription: "Native Ubuntu Touch client for Nextcloud Files."
     }
 
     PageStack {

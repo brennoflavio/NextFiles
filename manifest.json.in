@@ -1,6 +1,6 @@
 {
     "name": "nextfiles.cloudsite",
-    "description": "Native but simple Ubuntu Touch client for Nextcloud Files.",
+    "description": "Native Ubuntu Touch client for Nextcloud Files.",
     "architecture": "$ENV{ARCH}",
     "title": "NextFiles",
     "hooks": {

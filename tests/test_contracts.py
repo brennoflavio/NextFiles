@@ -28,7 +28,7 @@ class ProjectContractTests(unittest.TestCase):
     def test_runtime_files_and_docs_exist(self):
         for path in ["qml/Main.qml", "qml/pages/HomePage.qml", "qml/pages/AccountSelectionPage.qml", "qml/pages/SettingsPage.qml", "qml/pages/LanguageSelectionPage.qml", "qml/pages/AboutPage.qml", "qml/backend/AccountSessionAdapter.qml", "qml/backend/FilesApiClient.qml", "qml/backend/FilesController.qml", "scripts/desktop-test.sh", "assets/logo.svg", "assets/openstore-banner.svg", "README.md", "CHANGELOG.md", "LICENSE"]:
             self.assertTrue((ROOT / path).exists(), path)
-        self.assertIn("AndroidNextcloudFilesReference", read_text("README.md"))
+        self.assertIn("https://github.com/nextcloud/android.git", read_text("README.md"))
         self.assertIn("nextfilesAppVersion", read_text("qml/pages/AboutPage.qml"))
     def test_shared_pages_wrap_nextcommon(self):
         qrc = read_text("qml/qml.qrc")
